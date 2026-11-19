@@ -1,0 +1,83 @@
+[
+  {
+    "id": "Q01",
+    "query": "主轴运转有周期性异响，前轴承座温升偏快，振动 5.2 mm/s，ALM-21 报警",
+    "equipment_id": "EQ-CK6150",
+    "alarm_code": "ALM-21",
+    "measurements": {"vibration_mm_s": 5.2, "temperature_rise_k": 28},
+    "expected_fault": "主轴轴承磨损",
+    "expected_evidence_keywords": ["轴承", "7014C", "ALM-21"]
+  },
+  {
+    "id": "Q02",
+    "query": "主轴温升偏快，润滑脂颜色发黑，加注量不足",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"temperature_rise_k": 25},
+    "expected_fault": "润滑脂不足",
+    "expected_evidence_keywords": ["润滑脂", "LG-2"]
+  },
+  {
+    "id": "Q03",
+    "query": "切削时主轴转速波动，皮带处异响，皮带表面发亮",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"belt_sag_mm": 2.8},
+    "expected_fault": "皮带张力异常",
+    "expected_evidence_keywords": ["皮带", "下垂量"]
+  },
+  {
+    "id": "Q04",
+    "query": "主轴振动超标 6.0 mm/s，加工表面出现振纹，径向跳动 0.018 mm",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"vibration_mm_s": 6.0, "runout_mm": 0.018},
+    "expected_fault": "主轴同轴度偏差",
+    "expected_evidence_keywords": ["同轴度", "径向跳动", "振动"]
+  },
+  {
+    "id": "Q05",
+    "query": "主轴有轻微周期性异响，但润滑脂正常、温升正常",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"temperature_rise_k": 6},
+    "expected_fault": "皮带张力异常",
+    "expected_evidence_keywords": ["皮带", "异响"]
+  },
+  {
+    "id": "Q06",
+    "query": "空载振动 5.6 mm/s，出现 ALM-21，异响随转速升高更明显",
+    "equipment_id": "EQ-CK6150",
+    "alarm_code": "ALM-21",
+    "measurements": {"vibration_mm_s": 5.6},
+    "expected_fault": "主轴轴承磨损",
+    "expected_evidence_keywords": ["轴承", "ALM-21"]
+  },
+  {
+    "id": "Q07",
+    "query": "主轴运行 30 分钟温升 30 K，润滑脂状态未知",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"temperature_rise_k": 30},
+    "expected_fault": "润滑脂不足",
+    "expected_evidence_keywords": ["润滑脂", "温升"]
+  },
+  {
+    "id": "Q08",
+    "query": "千分表测量主轴径向跳动 0.02 mm，振动偏大",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"runout_mm": 0.02},
+    "expected_fault": "主轴同轴度偏差",
+    "expected_evidence_keywords": ["同轴度", "径向跳动"]
+  },
+  {
+    "id": "Q09",
+    "query": "设备刚开机有异响，运行几分钟后消失，没有报警和测量数据",
+    "equipment_id": "EQ-CK6150",
+    "expect_refusal": true,
+    "expected_evidence_keywords": []
+  },
+  {
+    "id": "Q10",
+    "query": "主轴温升快且振动 6 mm/s，无报警，最近一次保养时间未知",
+    "equipment_id": "EQ-CK6150",
+    "measurements": {"vibration_mm_s": 6.0, "temperature_rise_k": 22},
+    "expected_fault": "主轴轴承磨损",
+    "expected_evidence_keywords": ["轴承", "温升"]
+  }
+]

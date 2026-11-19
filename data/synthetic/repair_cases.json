@@ -1,0 +1,81 @@
+{
+  "equipment_id": "EQ-CK6150",
+  "note": "全部为合成维修案例（synthetic），用于演示与评测，不代表真实设备数据。",
+  "cases": [
+    {
+      "case_no": "CK-SYN-0001",
+      "occurred_at": "2026-10-12",
+      "symptom_original": "主轴运转有周期性异响，前轴承座温升偏快，振动速度 5.2 mm/s，出现 ALM-21 报警",
+      "alarm_code": "ALM-21",
+      "operating_context": "连续加工 2 小时后出现，转速 1800 r/min",
+      "measurements": {"vibration_mm_s": 5.2, "temperature_rise_k": 28},
+      "inspection_steps": ["听诊确认异响随转速线性变化", "检查润滑脂发黑结块", "拆检前轴承发现滚道点蚀"],
+      "confirmed_cause": "主轴前轴承磨损",
+      "action_taken": "更换主轴前轴承 7014C 一对，清洗轴承座，补充润滑脂 LG-2，扭矩 35 N·m 紧固",
+      "parts_used": ["主轴前轴承 7014C", "润滑脂 LG-2"],
+      "outcome": "空载振动降至 2.1 mm/s，温升正常",
+      "duration_minutes": 150,
+      "evidence_keywords": ["轴承", "7014C", "ALM-21"]
+    },
+    {
+      "case_no": "CK-SYN-0002",
+      "occurred_at": "2026-10-20",
+      "symptom_original": "主轴温升偏快，运行 30 分钟温升约 25 K，润滑脂颜色发黑",
+      "alarm_code": null,
+      "operating_context": "低速重载切削",
+      "measurements": {"temperature_rise_k": 25},
+      "inspection_steps": ["检查润滑脂状态", "确认加注量不足"],
+      "confirmed_cause": "润滑脂不足",
+      "action_taken": "更换润滑脂 LG-2，空载运行 20 分钟后复测",
+      "parts_used": ["润滑脂 LG-2"],
+      "outcome": "温升回落至 8 K",
+      "duration_minutes": 40,
+      "evidence_keywords": ["润滑脂", "LG-2"]
+    },
+    {
+      "case_no": "CK-SYN-0003",
+      "occurred_at": "2026-11-02",
+      "symptom_original": "切削时主轴转速波动，皮带处有异响，皮带表面发亮",
+      "alarm_code": null,
+      "operating_context": "重切削 3 mm 切深",
+      "measurements": {"belt_sag_mm": 2.8},
+      "inspection_steps": ["测量皮带下垂量 2.8 mm，超出 1.5 至 2.0 mm", "检查三根皮带磨损不一致"],
+      "confirmed_cause": "皮带张力异常",
+      "action_taken": "调整皮带张力至下垂量 1.8 mm，三根皮带同时更换",
+      "parts_used": ["B 型传动皮带"],
+      "outcome": "转速波动消失",
+      "duration_minutes": 60,
+      "evidence_keywords": ["皮带", "下垂量"]
+    },
+    {
+      "case_no": "CK-SYN-0004",
+      "occurred_at": "2026-11-08",
+      "symptom_original": "主轴振动超标，振动速度 6.0 mm/s，加工表面出现振纹",
+      "alarm_code": null,
+      "operating_context": "精加工阶段",
+      "measurements": {"vibration_mm_s": 6.0, "runout_mm": 0.018},
+      "inspection_steps": ["千分表测量主轴径向跳动 0.018 mm", "检查地脚与主轴锥面"],
+      "confirmed_cause": "主轴同轴度偏差",
+      "action_taken": "重新校正主轴同轴度，复紧地脚螺栓",
+      "parts_used": [],
+      "outcome": "振动降至 2.5 mm/s，振纹消失",
+      "duration_minutes": 90,
+      "evidence_keywords": ["同轴度", "振动", "径向跳动"]
+    },
+    {
+      "case_no": "CK-SYN-0005",
+      "occurred_at": "2026-11-12",
+      "symptom_original": "主轴有轻微周期性异响，但润滑脂状态正常、温升正常",
+      "alarm_code": null,
+      "operating_context": "空载运行即可听到，转速 1200 r/min",
+      "measurements": {"temperature_rise_k": 6},
+      "inspection_steps": ["检查润滑脂正常", "测量皮带下垂量 2.6 mm", "张紧后异响消失"],
+      "confirmed_cause": "皮带张力异常",
+      "action_taken": "调整皮带张力，复测异响消失",
+      "parts_used": [],
+      "outcome": "异响消失",
+      "duration_minutes": 50,
+      "evidence_keywords": ["皮带", "异响"]
+    }
+  ]
+}
