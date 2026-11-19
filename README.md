@@ -107,7 +107,7 @@ maintgraph-ai/
   `POST /api/v1/search`、`GET /api/v1/graph/equipment/{id}`、`POST /api/v1/diagnosis/runs`、`GET /api/v1/diagnosis/runs/{id}`、
   `POST /api/v1/work-orders/drafts`、`POST /api/v1/work-orders/{id}/approve`、`POST /api/v1/repair-feedback`、
   `POST /api/v1/knowledge-changes/{id}/approve`、`POST/GET /api/v1/evaluation/runs`。
-- 合成集评测快照（最近一次）：Recall@5 **0.9**、Top-1 **0.5**、Top-3 **0.7**、证据支持率 **1.0**、拒答准确率 **1.0**、P50 ≈ 187 ms、P95 ≈ 268 ms（10 条样例，仅合成数据）。
+- 合成集评测快照（最近一次）：Recall@5 **0.9**、Top-1 **0.5**、Top-3 **0.7**、证据支持率 **1.0**、拒答准确率 **1.0**、P50 ≈ 172 ms、P95 ≈ 198 ms（10 条样例，仅合成数据）。
 - 完整接口说明：[docs/API.md](docs/API.md)（含 MCP 工具映射）。
 
 ---
