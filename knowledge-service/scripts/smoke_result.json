@@ -21,7 +21,7 @@
     "manufacturer": "合成设备（synthetic）",
     "location": "合成车间 A 区",
     "status": "active",
-    "created_at": "2026-11-18T21:35:06+08:00",
+    "created_at": "2026-11-19T21:14:26+08:00",
     "props": {
       "synthetic": true,
       "note": "演示用合成设备，非真实设备"
@@ -31,8 +31,8 @@
     "query": "主轴异响 振动",
     "results": [
       {
-        "chunk_id": "DOC-BBE0B850FA-C0004",
-        "document_id": "DOC-BBE0B850FA",
+        "chunk_id": "DOC-7B8140C267-C0004",
+        "document_id": "DOC-7B8140C267",
         "doc_title": "CK-6150 合成操作与维护手册",
         "heading": "3 常见故障与排查 · 3.1 主轴周期性异响",
         "page_no": 3,
@@ -45,12 +45,12 @@
           "fused": 0.85
         },
         "stale": false,
-        "evidence_id": "EV-DOC-BBE0B850FA-0004",
+        "evidence_id": "EV-DOC-7B8140C267-0004",
         "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响"
       },
       {
-        "chunk_id": "DOC-BBE0B850FA-C0007",
-        "document_id": "DOC-BBE0B850FA",
+        "chunk_id": "DOC-7B8140C267-C0007",
+        "document_id": "DOC-7B8140C267",
         "doc_title": "CK-6150 合成操作与维护手册",
         "heading": "3 常见故障与排查 · 3.4 皮带打滑与张力异常",
         "page_no": 3,
@@ -63,12 +63,12 @@
           "fused": 0.4885
         },
         "stale": false,
-        "evidence_id": "EV-DOC-BBE0B850FA-0007",
+        "evidence_id": "EV-DOC-7B8140C267-0007",
         "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.4 皮带打滑与张力异常"
       },
       {
-        "chunk_id": "DOC-BBE0B850FA-C0001",
-        "document_id": "DOC-BBE0B850FA",
+        "chunk_id": "DOC-7B8140C267-C0001",
+        "document_id": "DOC-7B8140C267",
         "doc_title": "CK-6150 合成操作与维护手册",
         "heading": "封面与安全须知",
         "page_no": 1,
@@ -81,12 +81,12 @@
           "fused": 0.3497
         },
         "stale": false,
-        "evidence_id": "EV-DOC-BBE0B850FA-0001",
+        "evidence_id": "EV-DOC-7B8140C267-0001",
         "locator": "CK-6150 合成操作与维护手册 · 第1页 · 封面与安全须知"
       },
       {
-        "chunk_id": "DOC-BBE0B850FA-C0003",
-        "document_id": "DOC-BBE0B850FA",
+        "chunk_id": "DOC-7B8140C267-C0003",
+        "document_id": "DOC-7B8140C267",
         "doc_title": "CK-6150 合成操作与维护手册",
         "heading": "2 主轴系统结构与参数",
         "page_no": 2,
@@ -99,12 +99,12 @@
           "fused": 0.2731
         },
         "stale": false,
-        "evidence_id": "EV-DOC-BBE0B850FA-0003",
+        "evidence_id": "EV-DOC-7B8140C267-0003",
         "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数"
       },
       {
-        "chunk_id": "DOC-BBE0B850FA-C0006",
-        "document_id": "DOC-BBE0B850FA",
+        "chunk_id": "DOC-7B8140C267-C0006",
+        "document_id": "DOC-7B8140C267",
         "doc_title": "CK-6150 合成操作与维护手册",
         "heading": "3 常见故障与排查 · 3.3 主轴振动超标",
         "page_no": 3,
@@ -117,13 +117,13 @@
           "fused": 0.2451
         },
         "stale": false,
-        "evidence_id": "EV-DOC-BBE0B850FA-0006",
+        "evidence_id": "EV-DOC-7B8140C267-0006",
         "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标"
       }
     ]
   },
   "diagnosis": {
-    "run_id": "RUN-1DDA9C6A67",
+    "run_id": "RUN-7D120D41ED",
     "equipment": {
       "id": "EQ-CK6150",
       "code": "CK-6150",
@@ -146,15 +146,15 @@
         "fault_mode": "主轴轴承磨损",
         "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.87，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0004",
-          "EV-DOC-BBE0B850FA-0006",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0005"
+          "EV-DOC-7B8140C267-0004",
+          "EV-DOC-7B8140C267-0006",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0005"
         ],
         "contradicting_evidence_ids": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0006"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0006"
         ],
         "missing_information": [
           "缺少报警代码（alarm_code）",
@@ -179,32 +179,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0004",
-            "chunk_id": "DOC-BBE0B850FA-C0004",
+            "evidence_id": "EV-DOC-7B8140C267-0004",
+            "chunk_id": "DOC-7B8140C267-C0004",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
             "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0006",
-            "chunk_id": "DOC-BBE0B850FA-C0006",
+            "evidence_id": "EV-DOC-7B8140C267-0006",
+            "chunk_id": "DOC-7B8140C267-C0006",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
             "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0005",
-            "chunk_id": "DOC-BBE0B850FA-C0005",
+            "evidence_id": "EV-DOC-7B8140C267-0005",
+            "chunk_id": "DOC-7B8140C267-C0005",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
             "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
             "source_type": "document",
@@ -212,9 +212,9 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0004"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0004"
         ],
         "fault_mode_id": "FM-BEARING-WEAR",
         "parts": [
@@ -226,10 +226,10 @@
         "fault_mode": "皮带张力异常",
         "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.38，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0007",
-          "EV-DOC-BBE0B850FA-0006",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0009"
+          "EV-DOC-7B8140C267-0007",
+          "EV-DOC-7B8140C267-0006",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0009"
         ],
         "contradicting_evidence_ids": [],
         "missing_information": [
@@ -255,32 +255,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0007",
-            "chunk_id": "DOC-BBE0B850FA-C0007",
+            "evidence_id": "EV-DOC-7B8140C267-0007",
+            "chunk_id": "DOC-7B8140C267-C0007",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.4 皮带打滑与张力异常",
             "snippet": "现象：切削时主轴转速波动、皮带异响、皮带表面发亮。检查皮带张力下垂量是否超出 1.5 至 2.0 mm；检查带轮是否偏磨。调整后空载运行 10 min 复测。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0006",
-            "chunk_id": "DOC-BBE0B850FA-C0006",
+            "evidence_id": "EV-DOC-7B8140C267-0006",
+            "chunk_id": "DOC-7B8140C267-C0006",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
             "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0009",
-            "chunk_id": "DOC-BBE0B850FA-C0009",
+            "evidence_id": "EV-DOC-7B8140C267-0009",
+            "chunk_id": "DOC-7B8140C267-C0009",
             "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.2 皮带维护",
             "snippet": "每 1000 小时检查皮带张力与磨损；三根皮带应同时更换，禁止新旧混用。张力调整后复测下垂量并记录。",
             "source_type": "document",
@@ -288,9 +288,9 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0004"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0004"
         ],
         "fault_mode_id": "FM-BELT-TENSION",
         "parts": [
@@ -302,10 +302,10 @@
         "fault_mode": "润滑脂不足",
         "reasoning_summary": "检索到 4 条文档证据、2 条案例证据；文本相关度 0.00，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0004",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0008",
-          "EV-DOC-BBE0B850FA-0005"
+          "EV-DOC-7B8140C267-0004",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0008",
+          "EV-DOC-7B8140C267-0005"
         ],
         "contradicting_evidence_ids": [],
         "missing_information": [
@@ -331,32 +331,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0004",
-            "chunk_id": "DOC-BBE0B850FA-C0004",
+            "evidence_id": "EV-DOC-7B8140C267-0004",
+            "chunk_id": "DOC-7B8140C267-C0004",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
             "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0008",
-            "chunk_id": "DOC-BBE0B850FA-C0008",
+            "evidence_id": "EV-DOC-7B8140C267-0008",
+            "chunk_id": "DOC-7B8140C267-C0008",
             "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.1 润滑保养",
             "snippet": "每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0005",
-            "chunk_id": "DOC-BBE0B850FA-C0005",
+            "evidence_id": "EV-DOC-7B8140C267-0005",
+            "chunk_id": "DOC-7B8140C267-C0005",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
             "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
             "source_type": "document",
@@ -364,8 +364,8 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0005"
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0005"
         ],
         "fault_mode_id": "FM-LUBE-LOW",
         "parts": [
@@ -390,13 +390,13 @@
     "refusal_reason": "",
     "agent_version": "diag-agent-0.1.0",
     "knowledge_version": "kv-0.1.0",
-    "elapsed_ms": 68,
-    "created_at": "2026-11-18T21:35:09+08:00",
+    "elapsed_ms": 70,
+    "created_at": "2026-11-19T21:14:28+08:00",
     "retrieval": {
       "top_evidence": [
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0004",
-          "chunk_id": "DOC-BBE0B850FA-C0004",
+          "evidence_id": "EV-DOC-7B8140C267-0004",
+          "chunk_id": "DOC-7B8140C267-C0004",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
           "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
           "scores": {
@@ -408,8 +408,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0002",
-          "chunk_id": "DOC-BBE0B850FA-C0002",
+          "evidence_id": "EV-DOC-7B8140C267-0002",
+          "chunk_id": "DOC-7B8140C267-C0002",
           "locator": "CK-6150 合成操作与维护手册 · 第2页 · 1 设备概述",
           "snippet": "CK-6150 为两轴数控车床（合成设备档案），最大回转直径 500 mm，主轴最高转速 3000 r/min，主电机功率 7.5 kW，适用于中小型轴类零件加工。设备编号 CK-6150，出厂编号 SYN-CK6150-0001。",
           "scores": {
@@ -421,8 +421,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0007",
-          "chunk_id": "DOC-BBE0B850FA-C0007",
+          "evidence_id": "EV-DOC-7B8140C267-0007",
+          "chunk_id": "DOC-7B8140C267-C0007",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.4 皮带打滑与张力异常",
           "snippet": "现象：切削时主轴转速波动、皮带异响、皮带表面发亮。检查皮带张力下垂量是否超出 1.5 至 2.0 mm；检查带轮是否偏磨。调整后空载运行 10 min 复测。",
           "scores": {
@@ -434,8 +434,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0006",
-          "chunk_id": "DOC-BBE0B850FA-C0006",
+          "evidence_id": "EV-DOC-7B8140C267-0006",
+          "chunk_id": "DOC-7B8140C267-C0006",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
           "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
           "scores": {
@@ -447,8 +447,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0003",
-          "chunk_id": "DOC-BBE0B850FA-C0003",
+          "evidence_id": "EV-DOC-7B8140C267-0003",
+          "chunk_id": "DOC-7B8140C267-C0003",
           "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
           "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
           "scores": {
@@ -460,8 +460,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0008",
-          "chunk_id": "DOC-BBE0B850FA-C0008",
+          "evidence_id": "EV-DOC-7B8140C267-0008",
+          "chunk_id": "DOC-7B8140C267-C0008",
           "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.1 润滑保养",
           "snippet": "每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。",
           "scores": {
@@ -473,8 +473,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0005",
-          "chunk_id": "DOC-BBE0B850FA-C0005",
+          "evidence_id": "EV-DOC-7B8140C267-0005",
+          "chunk_id": "DOC-7B8140C267-C0005",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
           "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
           "scores": {
@@ -486,8 +486,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0001",
-          "chunk_id": "DOC-BBE0B850FA-C0001",
+          "evidence_id": "EV-DOC-7B8140C267-0001",
+          "chunk_id": "DOC-7B8140C267-C0001",
           "locator": "CK-6150 合成操作与维护手册 · 第1页 · 封面与安全须知",
           "snippet": "【合成文档声明】本手册由机维智链项目组编写，仅用于演示与评测（synthetic），不是任何真实厂商的官方文档，不得用于真实设备检修依据。 安全须知： - 检修前必须断电、挂牌上锁（LOTO），等待主轴完全停转并确认储能释放。 - 禁止带电拆卸主轴部件、皮带护罩；禁止用手直接触摸旋转中的主轴。 - 振动与温度测量应使用",
           "scores": {
@@ -501,7 +501,7 @@
       ],
       "cases": [
         {
-          "case_id": "CASE-1D94AA1A",
+          "case_id": "CASE-DE8A1A18",
           "case_no": "CK-SYN-0001",
           "symptom": "主轴运转有周期性异响，前轴承座温升偏快，振动速度 5.2 mm/s，出现 ALM-21 报警",
           "confirmed_cause": "主轴前轴承磨损",
@@ -510,7 +510,7 @@
           "score": 0.3321
         },
         {
-          "case_id": "CASE-06F0E0AA",
+          "case_id": "CASE-DF41A6D9",
           "case_no": "CK-SYN-0004",
           "symptom": "主轴振动超标，振动速度 6.0 mm/s，加工表面出现振纹",
           "confirmed_cause": "主轴同轴度偏差",
@@ -519,7 +519,7 @@
           "score": 0.2554
         },
         {
-          "case_id": "CASE-656BC5DE",
+          "case_id": "CASE-DC56509A",
           "case_no": "CK-SYN-0005",
           "symptom": "主轴有轻微周期性异响，但润滑脂状态正常、温升正常",
           "confirmed_cause": "皮带张力异常",
@@ -528,7 +528,7 @@
           "score": 0.2101
         },
         {
-          "case_id": "CASE-72D4417E",
+          "case_id": "CASE-BD384318",
           "case_no": "CK-SYN-0003",
           "symptom": "切削时主轴转速波动，皮带处有异响，皮带表面发亮",
           "confirmed_cause": "皮带张力异常",
@@ -537,7 +537,7 @@
           "score": 0.1595
         },
         {
-          "case_id": "CASE-D8D89C0E",
+          "case_id": "CASE-A29F6C10",
           "case_no": "CK-SYN-0002",
           "symptom": "主轴温升偏快，运行 30 分钟温升约 25 K，润滑脂颜色发黑",
           "confirmed_cause": "润滑脂不足",
@@ -549,7 +549,7 @@
     }
   },
   "diagnosis_detail": {
-    "run_id": "RUN-1DDA9C6A67",
+    "run_id": "RUN-7D120D41ED",
     "equipment": {
       "id": "EQ-CK6150",
       "code": "CK-6150",
@@ -572,15 +572,15 @@
         "fault_mode": "主轴轴承磨损",
         "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.87，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0004",
-          "EV-DOC-BBE0B850FA-0006",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0005"
+          "EV-DOC-7B8140C267-0004",
+          "EV-DOC-7B8140C267-0006",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0005"
         ],
         "contradicting_evidence_ids": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0006"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0006"
         ],
         "missing_information": [
           "缺少报警代码（alarm_code）",
@@ -605,32 +605,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0004",
-            "chunk_id": "DOC-BBE0B850FA-C0004",
+            "evidence_id": "EV-DOC-7B8140C267-0004",
+            "chunk_id": "DOC-7B8140C267-C0004",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
             "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0006",
-            "chunk_id": "DOC-BBE0B850FA-C0006",
+            "evidence_id": "EV-DOC-7B8140C267-0006",
+            "chunk_id": "DOC-7B8140C267-C0006",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
             "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0005",
-            "chunk_id": "DOC-BBE0B850FA-C0005",
+            "evidence_id": "EV-DOC-7B8140C267-0005",
+            "chunk_id": "DOC-7B8140C267-C0005",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
             "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
             "source_type": "document",
@@ -638,9 +638,9 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0004"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0004"
         ],
         "fault_mode_id": "FM-BEARING-WEAR",
         "parts": [
@@ -652,10 +652,10 @@
         "fault_mode": "皮带张力异常",
         "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.38，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0007",
-          "EV-DOC-BBE0B850FA-0006",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0009"
+          "EV-DOC-7B8140C267-0007",
+          "EV-DOC-7B8140C267-0006",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0009"
         ],
         "contradicting_evidence_ids": [],
         "missing_information": [
@@ -681,32 +681,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0007",
-            "chunk_id": "DOC-BBE0B850FA-C0007",
+            "evidence_id": "EV-DOC-7B8140C267-0007",
+            "chunk_id": "DOC-7B8140C267-C0007",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.4 皮带打滑与张力异常",
             "snippet": "现象：切削时主轴转速波动、皮带异响、皮带表面发亮。检查皮带张力下垂量是否超出 1.5 至 2.0 mm；检查带轮是否偏磨。调整后空载运行 10 min 复测。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0006",
-            "chunk_id": "DOC-BBE0B850FA-C0006",
+            "evidence_id": "EV-DOC-7B8140C267-0006",
+            "chunk_id": "DOC-7B8140C267-C0006",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
             "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0009",
-            "chunk_id": "DOC-BBE0B850FA-C0009",
+            "evidence_id": "EV-DOC-7B8140C267-0009",
+            "chunk_id": "DOC-7B8140C267-C0009",
             "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.2 皮带维护",
             "snippet": "每 1000 小时检查皮带张力与磨损；三根皮带应同时更换，禁止新旧混用。张力调整后复测下垂量并记录。",
             "source_type": "document",
@@ -714,9 +714,9 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0001",
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0004"
+          "DOC-7B8140C267-C0001",
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0004"
         ],
         "fault_mode_id": "FM-BELT-TENSION",
         "parts": [
@@ -728,10 +728,10 @@
         "fault_mode": "润滑脂不足",
         "reasoning_summary": "检索到 4 条文档证据、2 条案例证据；文本相关度 0.00，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
         "supporting_evidence_ids": [
-          "EV-DOC-BBE0B850FA-0004",
-          "EV-DOC-BBE0B850FA-0003",
-          "EV-DOC-BBE0B850FA-0008",
-          "EV-DOC-BBE0B850FA-0005"
+          "EV-DOC-7B8140C267-0004",
+          "EV-DOC-7B8140C267-0003",
+          "EV-DOC-7B8140C267-0008",
+          "EV-DOC-7B8140C267-0005"
         ],
         "contradicting_evidence_ids": [],
         "missing_information": [
@@ -757,32 +757,32 @@
         },
         "supporting_evidence": [
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0004",
-            "chunk_id": "DOC-BBE0B850FA-C0004",
+            "evidence_id": "EV-DOC-7B8140C267-0004",
+            "chunk_id": "DOC-7B8140C267-C0004",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
             "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0003",
-            "chunk_id": "DOC-BBE0B850FA-C0003",
+            "evidence_id": "EV-DOC-7B8140C267-0003",
+            "chunk_id": "DOC-7B8140C267-C0003",
             "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
             "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0008",
-            "chunk_id": "DOC-BBE0B850FA-C0008",
+            "evidence_id": "EV-DOC-7B8140C267-0008",
+            "chunk_id": "DOC-7B8140C267-C0008",
             "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.1 润滑保养",
             "snippet": "每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。",
             "source_type": "document",
             "confidence": 0.85
           },
           {
-            "evidence_id": "EV-DOC-BBE0B850FA-0005",
-            "chunk_id": "DOC-BBE0B850FA-C0005",
+            "evidence_id": "EV-DOC-7B8140C267-0005",
+            "chunk_id": "DOC-7B8140C267-C0005",
             "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
             "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
             "source_type": "document",
@@ -790,8 +790,8 @@
           }
         ],
         "case_evidence": [
-          "DOC-BBE0B850FA-C0003",
-          "DOC-BBE0B850FA-C0005"
+          "DOC-7B8140C267-C0003",
+          "DOC-7B8140C267-C0005"
         ],
         "fault_mode_id": "FM-LUBE-LOW",
         "parts": [
@@ -816,13 +816,13 @@
     "refusal_reason": "",
     "agent_version": "diag-agent-0.1.0",
     "knowledge_version": "kv-0.1.0",
-    "elapsed_ms": 68,
-    "created_at": "2026-11-18T21:35:09+08:00",
+    "elapsed_ms": 70,
+    "created_at": "2026-11-19T21:14:28+08:00",
     "retrieval": {
       "top_evidence": [
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0004",
-          "chunk_id": "DOC-BBE0B850FA-C0004",
+          "evidence_id": "EV-DOC-7B8140C267-0004",
+          "chunk_id": "DOC-7B8140C267-C0004",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.1 主轴周期性异响",
           "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
           "scores": {
@@ -834,8 +834,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0002",
-          "chunk_id": "DOC-BBE0B850FA-C0002",
+          "evidence_id": "EV-DOC-7B8140C267-0002",
+          "chunk_id": "DOC-7B8140C267-C0002",
           "locator": "CK-6150 合成操作与维护手册 · 第2页 · 1 设备概述",
           "snippet": "CK-6150 为两轴数控车床（合成设备档案），最大回转直径 500 mm，主轴最高转速 3000 r/min，主电机功率 7.5 kW，适用于中小型轴类零件加工。设备编号 CK-6150，出厂编号 SYN-CK6150-0001。",
           "scores": {
@@ -847,8 +847,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0007",
-          "chunk_id": "DOC-BBE0B850FA-C0007",
+          "evidence_id": "EV-DOC-7B8140C267-0007",
+          "chunk_id": "DOC-7B8140C267-C0007",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.4 皮带打滑与张力异常",
           "snippet": "现象：切削时主轴转速波动、皮带异响、皮带表面发亮。检查皮带张力下垂量是否超出 1.5 至 2.0 mm；检查带轮是否偏磨。调整后空载运行 10 min 复测。",
           "scores": {
@@ -860,8 +860,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0006",
-          "chunk_id": "DOC-BBE0B850FA-C0006",
+          "evidence_id": "EV-DOC-7B8140C267-0006",
+          "chunk_id": "DOC-7B8140C267-C0006",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.3 主轴振动超标",
           "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
           "scores": {
@@ -873,8 +873,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0003",
-          "chunk_id": "DOC-BBE0B850FA-C0003",
+          "evidence_id": "EV-DOC-7B8140C267-0003",
+          "chunk_id": "DOC-7B8140C267-C0003",
           "locator": "CK-6150 合成操作与维护手册 · 第2页 · 2 主轴系统结构与参数",
           "snippet": "主轴系统由主轴箱体、主轴、前轴承、后轴承、传动皮带与润滑单元组成。前轴承为角接触球轴承，合成型号 7014C，成对安装；后轴承为圆柱滚子轴承。润滑方式为脂润滑，使用合成润滑脂 LG-2，加注量约 45 g。 传动皮带为 3 根 B 型带，新带张力下垂量 1.5 至 2.0 mm（在跨距中点施加 50 N 力测量）。主轴",
           "scores": {
@@ -886,8 +886,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0008",
-          "chunk_id": "DOC-BBE0B850FA-C0008",
+          "evidence_id": "EV-DOC-7B8140C267-0008",
+          "chunk_id": "DOC-7B8140C267-C0008",
           "locator": "CK-6150 合成操作与维护手册 · 第4页 · 4 维护与保养 · 4.1 润滑保养",
           "snippet": "每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。",
           "scores": {
@@ -899,8 +899,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0005",
-          "chunk_id": "DOC-BBE0B850FA-C0005",
+          "evidence_id": "EV-DOC-7B8140C267-0005",
+          "chunk_id": "DOC-7B8140C267-C0005",
           "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3 常见故障与排查 · 3.2 主轴温升偏快",
           "snippet": "现象：主轴运行 30 min 后前轴承座温度明显高于历史值（合成阈值为温升超过 25 K）。常见原因为润滑脂不足或变质、轴承预紧过大、冷却不畅。应先补充或更换润滑脂 LG-2，复测温升；仍超限则检查轴承与预紧。",
           "scores": {
@@ -912,8 +912,8 @@
           }
         },
         {
-          "evidence_id": "EV-DOC-BBE0B850FA-0001",
-          "chunk_id": "DOC-BBE0B850FA-C0001",
+          "evidence_id": "EV-DOC-7B8140C267-0001",
+          "chunk_id": "DOC-7B8140C267-C0001",
           "locator": "CK-6150 合成操作与维护手册 · 第1页 · 封面与安全须知",
           "snippet": "【合成文档声明】本手册由机维智链项目组编写，仅用于演示与评测（synthetic），不是任何真实厂商的官方文档，不得用于真实设备检修依据。 安全须知： - 检修前必须断电、挂牌上锁（LOTO），等待主轴完全停转并确认储能释放。 - 禁止带电拆卸主轴部件、皮带护罩；禁止用手直接触摸旋转中的主轴。 - 振动与温度测量应使用",
           "scores": {
@@ -927,7 +927,7 @@
       ],
       "cases": [
         {
-          "case_id": "CASE-1D94AA1A",
+          "case_id": "CASE-DE8A1A18",
           "case_no": "CK-SYN-0001",
           "symptom": "主轴运转有周期性异响，前轴承座温升偏快，振动速度 5.2 mm/s，出现 ALM-21 报警",
           "confirmed_cause": "主轴前轴承磨损",
@@ -936,7 +936,7 @@
           "score": 0.3321
         },
         {
-          "case_id": "CASE-06F0E0AA",
+          "case_id": "CASE-DF41A6D9",
           "case_no": "CK-SYN-0004",
           "symptom": "主轴振动超标，振动速度 6.0 mm/s，加工表面出现振纹",
           "confirmed_cause": "主轴同轴度偏差",
@@ -945,7 +945,7 @@
           "score": 0.2554
         },
         {
-          "case_id": "CASE-656BC5DE",
+          "case_id": "CASE-DC56509A",
           "case_no": "CK-SYN-0005",
           "symptom": "主轴有轻微周期性异响，但润滑脂状态正常、温升正常",
           "confirmed_cause": "皮带张力异常",
@@ -954,7 +954,7 @@
           "score": 0.2101
         },
         {
-          "case_id": "CASE-72D4417E",
+          "case_id": "CASE-BD384318",
           "case_no": "CK-SYN-0003",
           "symptom": "切削时主轴转速波动，皮带处有异响，皮带表面发亮",
           "confirmed_cause": "皮带张力异常",
@@ -963,7 +963,7 @@
           "score": 0.1595
         },
         {
-          "case_id": "CASE-D8D89C0E",
+          "case_id": "CASE-A29F6C10",
           "case_no": "CK-SYN-0002",
           "symptom": "主轴温升偏快，运行 30 分钟温升约 25 K，润滑脂颜色发黑",
           "confirmed_cause": "润滑脂不足",
@@ -975,62 +975,62 @@
     }
   },
   "work_order": {
-    "id": "WO-B37A8FB288",
-    "code": "WO-20261118-B288",
+    "id": "WO-00D122CC4E",
+    "code": "WO-20261119-CC4E",
     "equipment_id": "EQ-CK6150",
-    "run_id": "RUN-1DDA9C6A67",
+    "run_id": "RUN-7D120D41ED",
     "candidate_rank": 1,
     "title": "数控车床 CK-6150（合成）：主轴轴承磨损 排查与处置",
-    "description": "诊断运行：RUN-1DDA9C6A67（状态 sufficient）\n候选故障：主轴轴承磨损（rank 1，score 0.536）\n建议检查项：\n- 测量主轴前轴承座振动速度有效值\n- 测量前轴承座温度并记录温升\n- 检查润滑脂是否变色或缺失\n- 空载运行 30 min 复测振动与温升\n- 缺少报警代码（alarm_code）\n- 缺少上次保养/维修记录\n支持证据：\n- EV-DOC-BBE0B850FA-0004\n- EV-DOC-BBE0B850FA-0006\n- EV-DOC-BBE0B850FA-0003\n- EV-DOC-BBE0B850FA-0005\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
+    "description": "诊断运行：RUN-7D120D41ED（状态 sufficient）\n候选故障：主轴轴承磨损（rank 1，score 0.536）\n建议检查项：\n- 测量主轴前轴承座振动速度有效值\n- 测量前轴承座温度并记录温升\n- 检查润滑脂是否变色或缺失\n- 空载运行 30 min 复测振动与温升\n- 缺少报警代码（alarm_code）\n- 缺少上次保养/维修记录\n支持证据：\n- EV-DOC-7B8140C267-0004\n- EV-DOC-7B8140C267-0006\n- EV-DOC-7B8140C267-0003\n- EV-DOC-7B8140C267-0005\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
     "safety": "medium",
     "status": "draft",
     "created_by": "agent",
     "approved_by": null,
-    "created_at": "2026-11-18T21:35:09+08:00",
+    "created_at": "2026-11-19T21:14:28+08:00",
     "parts": [
       "更换主轴轴承"
     ],
     "tools": []
   },
   "work_order_approved": {
-    "id": "WO-B37A8FB288",
-    "code": "WO-20261118-B288",
+    "id": "WO-00D122CC4E",
+    "code": "WO-20261119-CC4E",
     "equipment_id": "EQ-CK6150",
-    "run_id": "RUN-1DDA9C6A67",
+    "run_id": "RUN-7D120D41ED",
     "candidate_rank": 1,
     "title": "数控车床 CK-6150（合成）：主轴轴承磨损 排查与处置",
-    "description": "诊断运行：RUN-1DDA9C6A67（状态 sufficient）\n候选故障：主轴轴承磨损（rank 1，score 0.536）\n建议检查项：\n- 测量主轴前轴承座振动速度有效值\n- 测量前轴承座温度并记录温升\n- 检查润滑脂是否变色或缺失\n- 空载运行 30 min 复测振动与温升\n- 缺少报警代码（alarm_code）\n- 缺少上次保养/维修记录\n支持证据：\n- EV-DOC-BBE0B850FA-0004\n- EV-DOC-BBE0B850FA-0006\n- EV-DOC-BBE0B850FA-0003\n- EV-DOC-BBE0B850FA-0005\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
+    "description": "诊断运行：RUN-7D120D41ED（状态 sufficient）\n候选故障：主轴轴承磨损（rank 1，score 0.536）\n建议检查项：\n- 测量主轴前轴承座振动速度有效值\n- 测量前轴承座温度并记录温升\n- 检查润滑脂是否变色或缺失\n- 空载运行 30 min 复测振动与温升\n- 缺少报警代码（alarm_code）\n- 缺少上次保养/维修记录\n支持证据：\n- EV-DOC-7B8140C267-0004\n- EV-DOC-7B8140C267-0006\n- EV-DOC-7B8140C267-0003\n- EV-DOC-7B8140C267-0005\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
     "safety": "medium",
     "status": "approved",
     "created_by": "agent",
     "approved_by": "maintenance.lead",
-    "created_at": "2026-11-18T21:35:09+08:00",
+    "created_at": "2026-11-19T21:14:28+08:00",
     "parts": [
       "更换主轴轴承"
     ],
     "tools": []
   },
   "feedback": {
-    "feedback_id": "FB-BB18C2F5A1",
-    "knowledge_change_id": "KC-AD6BC412A0"
+    "feedback_id": "FB-911E87CE57",
+    "knowledge_change_id": "KC-D3E02337C6"
   },
   "knowledge_changes": [
     {
-      "id": "KC-AD6BC412A0",
+      "id": "KC-D3E02337C6",
       "change_type": "repair_case",
       "target_type": "repair_case",
-      "target_id": "FB-BB18C2F5A1",
-      "source_feedback_id": "FB-BB18C2F5A1",
+      "target_id": "FB-911E87CE57",
+      "source_feedback_id": "FB-911E87CE57",
       "status": "pending",
       "reviewer": null,
       "comment": null,
       "rollback_point": "kv-0.1.0",
-      "created_at": "2026-11-18T21:35:09+08:00",
+      "created_at": "2026-11-19T21:14:28+08:00",
       "published_at": null,
       "payload": {
-        "feedback_id": "FB-BB18C2F5A1",
+        "feedback_id": "FB-911E87CE57",
         "equipment_id": "EQ-CK6150",
-        "work_order_id": "WO-B37A8FB288",
+        "work_order_id": "WO-00D122CC4E",
         "symptom": "数控车床 CK-6150（合成）：主轴轴承磨损 排查与处置",
         "confirmed_cause": "主轴前轴承磨损导致振动",
         "action_taken": "更换主轴前轴承并重新预紧",
@@ -1044,21 +1044,21 @@
   ],
   "knowledge_change_reviewed": {
     "change": {
-      "id": "KC-AD6BC412A0",
+      "id": "KC-D3E02337C6",
       "change_type": "repair_case",
       "target_type": "repair_case",
-      "target_id": "FB-BB18C2F5A1",
-      "source_feedback_id": "FB-BB18C2F5A1",
+      "target_id": "FB-911E87CE57",
+      "source_feedback_id": "FB-911E87CE57",
       "status": "published",
       "reviewer": "knowledge.curator",
       "comment": "冒烟测试审核通过",
       "rollback_point": "kv-0.1.0",
-      "created_at": "2026-11-18T21:35:09+08:00",
-      "published_at": "2026-11-18T21:35:09+08:00",
+      "created_at": "2026-11-19T21:14:28+08:00",
+      "published_at": "2026-11-19T21:14:28+08:00",
       "payload": {
-        "feedback_id": "FB-BB18C2F5A1",
+        "feedback_id": "FB-911E87CE57",
         "equipment_id": "EQ-CK6150",
-        "work_order_id": "WO-B37A8FB288",
+        "work_order_id": "WO-00D122CC4E",
         "symptom": "数控车床 CK-6150（合成）：主轴轴承磨损 排查与处置",
         "confirmed_cause": "主轴前轴承磨损导致振动",
         "action_taken": "更换主轴前轴承并重新预紧",
@@ -1070,14 +1070,14 @@
       }
     },
     "status": "published",
-    "case_no": "CK-SYN-64C2",
+    "case_no": "CK-SYN-5A03",
     "knowledge_version": "kv-0.1.1"
   },
   "evaluation": {
-    "id": "EVAL-8F560E2A68",
+    "id": "EVAL-050B089187",
     "dataset": "synthetic_queries",
     "status": "completed",
-    "created_at": "2026-11-18T21:35:11",
+    "created_at": "2026-11-19T21:14:30",
     "metrics": {
       "dataset": "synthetic_queries",
       "sample_count": 10,
@@ -1086,8 +1086,8 @@
       "top3_accuracy": 0.7,
       "evidence_support_rate": 1.0,
       "refusal_accuracy": 1.0,
-      "p50_ms": 137.2,
-      "p95_ms": 328.0,
+      "p50_ms": 171.9,
+      "p95_ms": 197.9,
       "note": "指标仅在合成数据集上测量，不代表真实设备效果。",
       "details": [
         {
@@ -1100,7 +1100,7 @@
             "皮带张力异常"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 67
+          "elapsed_ms": 105
         },
         {
           "id": "Q02",
@@ -1112,7 +1112,7 @@
             "主轴轴承磨损"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 65
+          "elapsed_ms": 96
         },
         {
           "id": "Q03",
@@ -1124,7 +1124,7 @@
             "润滑脂不足"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 64
+          "elapsed_ms": 120
         },
         {
           "id": "Q04",
@@ -1136,7 +1136,7 @@
             "皮带张力异常"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 64
+          "elapsed_ms": 119
         },
         {
           "id": "Q05",
@@ -1148,7 +1148,7 @@
             "主轴轴承磨损"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 66
+          "elapsed_ms": 111
         },
         {
           "id": "Q06",
@@ -1160,7 +1160,7 @@
             "润滑脂不足"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 65
+          "elapsed_ms": 85
         },
         {
           "id": "Q07",
@@ -1172,7 +1172,7 @@
             "皮带张力异常"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 65
+          "elapsed_ms": 97
         },
         {
           "id": "Q08",
@@ -1184,7 +1184,7 @@
             "皮带张力异常"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 63
+          "elapsed_ms": 87
         },
         {
           "id": "Q09",
@@ -1196,7 +1196,7 @@
             "润滑脂不足"
           ],
           "evidence_hit": false,
-          "elapsed_ms": 63
+          "elapsed_ms": 90
         },
         {
           "id": "Q10",
@@ -1208,7 +1208,7 @@
             "皮带张力异常"
           ],
           "evidence_hit": true,
-          "elapsed_ms": 68
+          "elapsed_ms": 106
         }
       ]
     }
