@@ -1,0 +1,16 @@
+.venv/
+frontend/node_modules/
+frontend/.npmcache/
+frontend/dist/
+.git/
+.gitignore
+logs/
+.run/
+.secrets/
+data/*.db
+data/*.db-journal
+data/uploads/
+**/__pycache__/
+**/*.pyc
+evaluation/reports/*.json
+*.zip

@@ -1,0 +1,36 @@
+name: maintgraph-ai
+
+# 部署骨架（尚未在本机验证）。用法：
+#   cd deploy && docker compose up --build
+# 前端 http://127.0.0.1:5173 ；知识服务 http://127.0.0.1:8000
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: knowledge-service/Dockerfile
+    container_name: maintgraph-api
+    ports:
+      - "8000:8000"
+    environment:
+      MAINTGRAPH_ENV: demo
+      # DEEPSEEK_API_KEY: ""        # 需要 LLM 归纳时在此填入
+    volumes:
+      - api-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/healthz')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    container_name: maintgraph-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  api-data:

@@ -155,6 +155,34 @@ def list_knowledge_changes() -> list[dict[str, Any]]:
     return rows
 
 
+def propose_knowledge_change(
+    title: str, summary: str = "", equipment_id: str | None = None,
+    evidence_ids: list[str] | None = None, proposer: str = "agent",
+) -> dict[str, Any]:
+    """Agent/人提交一条待审知识提案，不直接改正式区。"""
+    if not (title or "").strip():
+        raise ValueError("知识更新标题不能为空")
+    change_id = f"KC-{uuid.uuid4().hex[:10].upper()}"
+    db.insert("knowledge_change", {
+        "id": change_id, "change_type": "proposal", "target_type": "knowledge",
+        "target_id": change_id,
+        "payload_json": db.dumps({
+            "title": title.strip(), "summary": summary, "equipment_id": equipment_id,
+            "evidence_ids": evidence_ids or [], "proposer": proposer,
+        }),
+        "source_feedback_id": None, "status": PENDING, "reviewer": None,
+        "comment": None, "rollback_point": knowledge_version(),
+        "created_at": now(), "published_at": None,
+    })
+    db.insert("audit_log", {
+        "id": f"AUD-{uuid.uuid4().hex[:10]}", "actor": proposer, "action": "knowledge_change_proposed",
+        "target_type": "knowledge_change", "target_id": change_id,
+        "payload_json": db.dumps({"title": title.strip(), "equipment_id": equipment_id}),
+        "created_at": now(),
+    })
+    return get_knowledge_change(change_id)
+
+
 def approve_knowledge_change(change_id: str, reviewer: str, approve: bool, comment: str = "") -> dict[str, Any]:
     change = get_knowledge_change(change_id)
     if change["status"] != PENDING:
@@ -170,6 +198,28 @@ def approve_knowledge_change(change_id: str, reviewer: str, approve: bool, comme
             "payload_json": db.dumps({"comment": comment}), "created_at": now(),
         })
         return get_knowledge_change(change_id)
+
+    if change["change_type"] == "proposal":
+        payload = change["payload"]
+        old_version = change["rollback_point"] or knowledge_version()
+        new_version = bump_knowledge_version(old_version, f"采纳知识提案：{payload.get('title', '')[:40]}")
+        db.execute(
+            "UPDATE knowledge_change SET status=?, reviewer=?, comment=?, published_at=? WHERE id=?",
+            (PUBLISHED, reviewer, comment, now(), change_id),
+        )
+        db.insert("audit_log", {
+            "id": f"AUD-{uuid.uuid4().hex[:10]}", "actor": reviewer, "action": "knowledge_change_published",
+            "target_type": "knowledge_change", "target_id": change_id,
+            "payload_json": db.dumps({"proposal": change_id, "version": new_version}),
+            "created_at": now(),
+        })
+        ensure_index()
+        return {
+            "change": get_knowledge_change(change_id),
+            "status": PUBLISHED,
+            "knowledge_version": new_version,
+            "title": payload.get("title"),
+        }
 
     payload = change["payload"]
     case_id = f"CASE-{uuid.uuid4().hex[:8].upper()}"

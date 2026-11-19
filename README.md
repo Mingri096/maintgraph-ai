@@ -15,7 +15,7 @@
 
 ```bat
 :: 首次：安装 Python 依赖
-.venv\Scripts\python.exe -m pip install -r knowledge-service\requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 :: 首次：安装前端依赖（npm 缓存必须放仓库内，避免系统目录权限问题）
 cd frontend
@@ -91,7 +91,7 @@ maintgraph-ai/
 ├── mcp-server/           MCP 工具服务（7 个工具，见 §6）
 ├── ontology/             本体 schema / mappings / versions（设计说明书 7.2–7.4）
 ├── evaluation/           合成评测集、脚本、报告
-├── deploy/               dev_servers.py（本地一键启停）、docker-compose（T3 阶段补）
+├── deploy/               dev_servers.py（本地一键启停）、docker-compose.yml + Dockerfile 骨架（未验证）
 ├── data/samples-public/  可公开的脱敏样例位（当前为空，未使用真实资料）
 └── docs/                 DEMO.md、API.md
 ```
@@ -108,6 +108,7 @@ maintgraph-ai/
   `POST /api/v1/work-orders/drafts`、`POST /api/v1/work-orders/{id}/approve`、`POST /api/v1/repair-feedback`、
   `POST /api/v1/knowledge-changes/{id}/approve`、`POST/GET /api/v1/evaluation/runs`。
 - 合成集评测快照（最近一次）：Recall@5 **0.9**、Top-1 **0.5**、Top-3 **0.7**、证据支持率 **1.0**、拒答准确率 **1.0**、P50 ≈ 187 ms、P95 ≈ 268 ms（10 条样例，仅合成数据）。
+- 完整接口说明：[docs/API.md](docs/API.md)（含 MCP 工具映射）。
 
 ---
 
@@ -116,10 +117,38 @@ maintgraph-ai/
 `mcp-server/` 暴露 7 个工具（设计说明书 6.3）：只读 `get_equipment_profile`、`search_manual_evidence`、`search_repair_cases`、`query_equipment_graph`；受控写入 `create_work_order_draft`、`submit_repair_feedback`、`propose_knowledge_update`。
 
 ```bat
-.venv\Scripts\python.exe mcp-server\server.py        :: stdio 模式，供 Nexent / MCP 客户端连接
+:: stdio 模式，供 Nexent / Claude Desktop / 任意 MCP 客户端连接
+.venv\Scripts\python.exe mcp-server\server.py
+
+:: 自测：直接调用 7 个工具（需知识服务已在 8000 运行）
+.venv\Scripts\python.exe -X utf8 mcp-server\scripts\smoke_mcp.py
 ```
 
-写入类工具默认只生成**草稿/待审核变更**，不会直接改知识库。
+写类工具只产生**草稿 / 待审核知识变更**（`pending`），必须人工审批发布，不直接改正式区。
+
+MCP 客户端配置示例（Claude Desktop 风格）：
+
+```json
+{
+  "mcpServers": {
+    "maintgraph-ai": {
+      "command": "C:/path/to/maintgraph-ai/.venv/Scripts/python.exe",
+      "args": ["C:/path/to/maintgraph-ai/mcp-server/server.py"],
+      "env": { "MAINTGRAPH_API": "http://127.0.0.1:8000" }
+    }
+  }
+}
+```
+
+---
+
+## 6.1 Docker Compose（部署骨架，尚未验证）
+
+```bash
+cd deploy && docker compose up --build
+```
+
+前端 <http://127.0.0.1:5173>，API <http://127.0.0.1:8000>。当前仅提供骨架（`deploy/docker-compose.yml`、两个 Dockerfile、nginx 反代），本机未安装 Docker，未实测。
 
 ---
 
@@ -127,7 +156,7 @@ maintgraph-ai/
 
 - 尚无真实设备资料：手册与案例均为合成，现场可用性未验证。
 - 向量通道是字符 n-gram TF-IDF 占位，不是语义 embedding；中文同义改写召回有限。
-- 暂未实现：Spring Boot/Java 业务后端、Neo4j、Docker Compose 部署、PDF/图片解析、登录与 RBAC、Nexent 实际编排（当前以脚本化流程等价实现）。
+- 暂未实现：Spring Boot/Java 业务后端、Neo4j、真实 Docker 部署验证、PDF/图片解析、登录与 RBAC、Nexent 实际编排（当前以脚本化流程等价实现）。MCP 7 工具已实现并自测，Docker Compose 仅有骨架、本机无 Docker 未验证。
 - 图谱为 SQLite 实体/关系表 + BFS，规模上限约万级实体；生产应迁 Neo4j。
 - 前端为演示级 UI，未做移动端适配与可访问性审计。
 

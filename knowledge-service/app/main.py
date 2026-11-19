@@ -117,6 +117,14 @@ class ChangeReviewIn(BaseModel):
     comment: str = ""
 
 
+class ProposeIn(BaseModel):
+    title: str
+    summary: str = ""
+    equipment_id: str | None = None
+    evidence_ids: list[str] = Field(default_factory=list)
+    proposer: str = "agent"
+
+
 # ---------------- 基础 ----------------
 @app.get("/api/v1/healthz")
 def healthz(request: Request):
@@ -338,6 +346,14 @@ def repair_feedback(body: FeedbackIn, request: Request):
 @app.get("/api/v1/knowledge-changes")
 def list_changes(request: Request):
     return envelope(request, workorders.list_knowledge_changes())
+
+
+@app.post("/api/v1/knowledge-changes")
+def propose_change(body: ProposeIn, request: Request):
+    try:
+        return envelope(request, workorders.propose_knowledge_change(**body.model_dump()))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 @app.post("/api/v1/knowledge-changes/{change_id}/approve")

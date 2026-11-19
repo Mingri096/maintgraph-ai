@@ -31,3 +31,5 @@ Thumbs.db
 logs/
 .run/
 .npmcache/
+pip-metadata-*/
+pip-unpack-*/
