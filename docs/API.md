@@ -22,9 +22,28 @@
 | GET | `/api/v1/equipment` | 设备列表（含文档数、案例数、最近诊断） |
 | POST | `/api/v1/equipment` | 新建设备 `{code,name,model,manufacturer,location}` |
 | GET | `/api/v1/equipment/{equipment_id}` | 设备详情 + 属性 + 文档 + 最近诊断 |
-| GET | `/api/v1/assets` | 知识资产（文档）列表 |
-| POST | `/api/v1/assets/upload` | multipart：`equipment_id, file, title`；支持 txt/md/docx |
-| GET | `/api/v1/assets/{asset_id}/status` | 解析状态与片段数 |
+| GET | `/api/v1/assets` | 知识资产（文档）列表，含 `parser / page_count / quality.coverage / needs_review` |
+| POST | `/api/v1/assets/upload` | multipart：`equipment_id, file, title`；支持 pdf/docx/xlsx/csv/txt/md/png/jpg |
+| GET | `/api/v1/assets/{asset_id}` | 文档详情：解析器、质量（coverage/warnings/chunk_types）、切分明细 |
+| GET | `/api/v1/assets/{asset_id}/chunks` | 切片分页（可带 `limit/offset/type`），含 locator 与审核状态 |
+| POST | `/api/v1/assets/{asset_id}/review` | `{reviewer,approve,note}` 人工核验（通过/退回），写入审计 |
+| POST | `/api/v1/assets/ingest` | `{equipment_id,paths[],version}` 按仓库路径批量入库，返回 `job_id` |
+| GET | `/api/v1/ingest/jobs/{job_id}` | 入库任务进度（processed/created/failed） |
+| POST | `/api/v1/assets/rebuild-index` | 重建 FTS5/向量索引，知识版本 +1 |
+| GET | `/api/v1/assets/{asset_id}/status` | 解析状态与片段数（兼容旧前端） |
+
+### 2.1 多模态解析与质量门
+
+| 格式 | parser | 切片粒度 | locator |
+| --- | --- | --- | --- |
+| PDF | `pdf-native` | 页内小节段落块，≤1800 字符 | `page` + `heading` |
+| Word | `python-docx` | 段落 + 小节标题 | `heading` |
+| Excel | `openpyxl` | 每个工作表按“表头 + 每 5 行”切块 | `sheet/table_row_start/table_row_end` |
+| CSV | `python-csv` | 按表头 + 每 5 行切块 | `table_row_start/table_row_end` |
+| TXT/MD | `text-native` | 按小节 | `heading/line` |
+| 图片 | `pil-meta` | 图表说明字段作为可检索文本 | `image/size` |
+
+文本覆盖度 `coverage = 提取字符数 / 页面估算字符数`；PDF 无文本层、或图片仅元数据时标记 `needs_review=true`，`POST /review` 可放行或退回。
 
 ## 3. 检索
 

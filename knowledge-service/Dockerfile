@@ -13,8 +13,9 @@ RUN pip install -r requirements.txt
 COPY knowledge-service/app ./app
 COPY data ./data
 COPY evaluation ./evaluation
+COPY knowledge-service/scripts ./scripts
 
 EXPOSE 8000
 VOLUME ["/app/data"]
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "python -X utf8 scripts/build_kb.py --reset && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

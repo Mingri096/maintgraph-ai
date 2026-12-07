@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-07T23:14:33",
+  "source_db": "C:\\Users\\mingr\\Documents\\deepseek-harness\\default-workspace\\jvzhilian\\maintgraph-ai\\knowledge-service\\data\\maintgraph.db",
+  "knowledge_version": "kv-0.1.0",
+  "include_stale": false,
+  "document_filter": null,
+  "counts": {
+    "documents": 6,
+    "chunks": 42
+  },
+  "chunks_path": "C:\\Users\\mingr\\Documents\\deepseek-harness\\default-workspace\\jvzhilian\\maintgraph-ai\\exports\\knowledge_base.jsonl"
+}

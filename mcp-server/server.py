@@ -32,7 +32,11 @@ import urllib.request
 from mcp.server.fastmcp import FastMCP
 
 API = os.environ.get("MAINTGRAPH_API", "http://127.0.0.1:8000").rstrip("/")
-mcp = FastMCP("maintgraph-ai")
+mcp = FastMCP(
+    "maintgraph-ai",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "8765")),
+)
 
 
 def _call(method: str, path: str, payload: dict | None = None, timeout: int = 30):
@@ -184,7 +188,11 @@ def propose_knowledge_update(
 
 def main() -> None:
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
-    mcp.run(transport=transport)
+    if transport == "stdio":
+        mcp.run(transport="stdio")
+    else:
+        # sse / streamable-http：供 Nexent（Docker 部署）等远程 MCP 客户端接入
+        mcp.run(transport=transport)
 
 
 if __name__ == "__main__":

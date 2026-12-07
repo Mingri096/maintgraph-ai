@@ -17,6 +17,9 @@
 :: 首次：安装 Python 依赖
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 
+:: 首次：构建知识库（6 份合成资料 → 42 个切片，含 PDF/Word/Excel/CSV/图片）
+.venv\Scripts\python.exe -X utf8 knowledge-service\scripts\build_kb.py --reset
+
 :: 首次：安装前端依赖（npm 缓存必须放仓库内，避免系统目录权限问题）
 cd frontend
 set npm_config_cache=%CD%\.npmcache
@@ -86,12 +89,15 @@ Vue 3 + TS + Vite (frontend, :5173)  ── /api 代理 ──►  FastAPI 知�
 maintgraph-ai/
 ├── frontend/             Vue 3 + TS + Vite（9 个页面）
 ├── knowledge-service/    FastAPI + SQLite（app/services: retrieval/graph/ingest/diagnosis/workorders/evaluation）
-│   ├── data/synthetic/   合成手册、维修案例、本体种子
-│   └── scripts/          smoke_test.py / run_smoke.py（一键全链路自测）
+│   ├── app/parsers/      多模态解析：pdf-native / python-docx / openpyxl / python-csv / text-native / pil-meta
+│   ├── data/synthetic/   合成资料（txt/docx/pdf/xlsx/csv/png）与维修案例、本体种子
+│   └── scripts/          build_kb.py（构建库）/ export_kb.py（导出 JSONL）/ smoke_api.py
 ├── mcp-server/           MCP 工具服务（7 个工具，见 §6）
 ├── ontology/             本体 schema / mappings / versions（设计说明书 7.2–7.4）
 ├── evaluation/           合成评测集、脚本、报告
-├── deploy/               dev_servers.py（本地一键启停）、docker-compose.yml + Dockerfile 骨架（未验证）
+├── deploy/               dev_servers.py（本地一键启停）、docker-compose.nexent.yml、nexent/（Nexent 注册包）
+├── scripts/              e2e_local.py（一键拉起 API+MCP 并跑双冒烟）
+├── exports/              knowledge_base.jsonl + manifest（外部消费）
 ├── data/samples-public/  可公开的脱敏样例位（当前为空，未使用真实资料）
 └── docs/                 DEMO.md、API.md
 ```
@@ -101,14 +107,16 @@ maintgraph-ai/
 ## 5. 数据与接口
 
 - 合成设备：`EQ-CK6150` / 数控车床 CK-6150（合成）。
-- 语义资产：1 份 5 页合成手册（12 个切片、12 条证据锚点）、6 条合成维修案例（含 1 条由反馈发布）、29 个实体、34 条关系，4 类故障模式。
+- 语义资产：6 份多模态合成资料（PDF 手册 12 切片、Word 手册 12、Excel 备件目录 3、CSV 报警表 2、PNG 趋势图 1、TXT 手册 12）共 **42 个切片 / 47 条证据锚点**；5 条合成维修案例、29 个实体、34 条关系，4 类故障模式。
 - 接口：统一信封 `{code,message,request_id,data,page}`；主要端点：
-  `GET /api/v1/meta`、`GET/POST /api/v1/equipment`、`POST /api/v1/assets/upload`、`GET /api/v1/assets/{id}/status`、
+  `GET /api/v1/meta`、`GET/POST /api/v1/equipment`、`POST /api/v1/assets/upload`（多模态）、`GET /api/v1/assets/{id}`（质量/切分明细）、
+  `GET /api/v1/assets/{id}/chunks`、`POST /api/v1/assets/{id}/review`（人工核验）、`POST /api/v1/assets/ingest`（路径批量入库）、
+  `GET /api/v1/ingest/jobs/{id}`、`POST /api/v1/assets/rebuild-index`、
   `POST /api/v1/search`、`GET /api/v1/graph/equipment/{id}`、`POST /api/v1/diagnosis/runs`、`GET /api/v1/diagnosis/runs/{id}`、
   `POST /api/v1/work-orders/drafts`、`POST /api/v1/work-orders/{id}/approve`、`POST /api/v1/repair-feedback`、
   `POST /api/v1/knowledge-changes/{id}/approve`、`POST/GET /api/v1/evaluation/runs`。
-- 合成集评测快照（最近一次）：Recall@5 **0.9**、Top-1 **0.5**、Top-3 **0.7**、证据支持率 **1.0**、拒答准确率 **1.0**、P50 ≈ 172 ms、P95 ≈ 198 ms（10 条样例，仅合成数据）。
-- 完整接口说明：[docs/API.md](docs/API.md)（含 MCP 工具映射）。
+- 合成集评测快照（2026-12-08 重跑）：Recall@5 **0.9**、Top-1 **0.5**、Top-3 **0.9**、证据支持率 **1.0**、拒答准确率 **1.0**、P50 ≈ 179 ms、P95 ≈ 313 ms（10 条样例，仅合成数据）。
+- 完整接口说明：[docs/API.md](docs/API.md)（含 MCP 工具映射）；需求对照：[docs/DELIVERY_CHECKLIST.md](docs/DELIVERY_CHECKLIST.md)。
 
 ---
 
@@ -142,13 +150,15 @@ MCP 客户端配置示例（Claude Desktop 风格）：
 
 ---
 
-## 6.1 Docker Compose（部署骨架，尚未验证）
+## 6.1 Docker Compose 与 Nexent 接入
 
 ```bash
-cd deploy && docker compose up --build
+cd deploy && docker compose -f docker-compose.nexent.yml up --build
 ```
 
-前端 <http://127.0.0.1:5173>，API <http://127.0.0.1:8000>。当前仅提供骨架（`deploy/docker-compose.yml`、两个 Dockerfile、nginx 反代），本机未安装 Docker，未实测。
+API <http://127.0.0.1:8000/api/v1/healthz>，MCP SSE <http://127.0.0.1:8765/sse>。Nexent 在宿主机/同网络时按 `deploy/nexent/README.md` 注册 MCP（`host.docker.internal` 或 `nexent-net`），再上传 5 个 Agent 定义与 5 个 Skill。
+
+Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 工具、5 Agent、5 Skill、Compose 端口/环境变量、验收清单）。本机无 Docker / 无 Nexent 实例，容器与现场 Agent 编排未实测。
 
 ---
 
@@ -156,15 +166,17 @@ cd deploy && docker compose up --build
 
 - 尚无真实设备资料：手册与案例均为合成，现场可用性未验证。
 - 向量通道是字符 n-gram TF-IDF 占位，不是语义 embedding；中文同义改写召回有限。
-- 暂未实现：Spring Boot/Java 业务后端、Neo4j、真实 Docker 部署验证、PDF/图片解析、登录与 RBAC、Nexent 实际编排（当前以脚本化流程等价实现）。MCP 7 工具已实现并自测，Docker Compose 仅有骨架、本机无 Docker 未验证。
+- PDF/Word/Excel/CSV 为文本型解析；扫描版 PDF、照片类图片尚未接 OCR（当前以 `needs_review` 标记转人工核验）。PDF 单栏文本型；复杂版式表格按行重组。
+- 暂未实现：Spring Boot/Java 业务后端、Neo4j、真实 Docker 部署验证、登录与 RBAC；Nexent 已在仓库提供注册包与验收脚本，但本机无 Nexent/Docker，现场编排待部署后验收。MCP 7 工具已实现并通过 SSE 冒烟。
 - 图谱为 SQLite 实体/关系表 + BFS，规模上限约万级实体；生产应迁 Neo4j。
 - 前端为演示级 UI，未做移动端适配与可访问性审计。
 
 ## 8. 下一步（与 T0–T10 计划一致）
 
-1. 真实/脱敏手册入库（PDF 解析 + 页码锚点）与设备清单授权；
-2. bge-m3 向量通道替换占位实现，建评测基线对比；
-3. Spring Boot 业务后端承接工单/权限，Python 保留知识服务；
-4. Neo4j + pgvector 生产化，Docker Compose 一键部署；
-5. Nexent Agent/Skill 实装（Orchestrator/Diagnosis/Curator + 5 Skill）；
-6. 真实维修反馈回流，验证知识更新闭环与回滚。
+1. 真实/脱敏资料授权后入库，验证版式差异与页码锚点；
+2. 接入 OCR（PaddleOCR/云 OCR）补齐扫描件与现场照片；
+3. bge-m3 向量通道替换字符 n-gram 占位，建评测基线对比；
+4. Spring Boot 业务后端承接工单/权限，Python 保留知识服务；
+5. Neo4j + pgvector 生产化与 Docker 实测；
+6. Nexent 现场部署：注册 MCP、上传 Agent/Skill、按 `deploy/nexent/acceptance.md` 留证据截图；
+7. 真实维修反馈回流，验证知识更新闭环与回滚。

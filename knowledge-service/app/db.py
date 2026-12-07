@@ -23,12 +23,17 @@ CREATE TABLE IF NOT EXISTS asset_document (
   id TEXT PRIMARY KEY, equipment_id TEXT NOT NULL, title TEXT NOT NULL,
   filename TEXT, doc_type TEXT NOT NULL, version TEXT NOT NULL DEFAULT 'v1',
   status TEXT NOT NULL DEFAULT 'indexed', sha256 TEXT, page_count INTEGER,
-  stale INTEGER NOT NULL DEFAULT 0, uploaded_at TEXT NOT NULL
+  stale INTEGER NOT NULL DEFAULT 0, uploaded_at TEXT NOT NULL,
+  parser TEXT, parse_warnings_json TEXT NOT NULL DEFAULT '[]',
+  quality_json TEXT NOT NULL DEFAULT '{}', needs_review INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT
 );
 CREATE TABLE IF NOT EXISTS document_chunk (
   id TEXT PRIMARY KEY, document_id TEXT NOT NULL, seq INTEGER NOT NULL,
   heading TEXT, page_no INTEGER, text TEXT NOT NULL,
-  char_start INTEGER NOT NULL DEFAULT 0, char_end INTEGER NOT NULL DEFAULT 0
+  char_start INTEGER NOT NULL DEFAULT 0, char_end INTEGER NOT NULL DEFAULT 0,
+  locator_json TEXT NOT NULL DEFAULT '{}', chunk_type TEXT NOT NULL DEFAULT 'text',
+  review_status TEXT NOT NULL DEFAULT 'auto'
 );
 CREATE TABLE IF NOT EXISTS evidence (
   id TEXT PRIMARY KEY, source_type TEXT NOT NULL, source_id TEXT NOT NULL,
@@ -102,6 +107,12 @@ CREATE TABLE IF NOT EXISTS knowledge_version (
   id TEXT PRIMARY KEY, version TEXT UNIQUE NOT NULL, changelog TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ingest_job (
+  id TEXT PRIMARY KEY, equipment_id TEXT, status TEXT NOT NULL DEFAULT 'running',
+  total INTEGER NOT NULL DEFAULT 0, processed INTEGER NOT NULL DEFAULT 0,
+  failed INTEGER NOT NULL DEFAULT 0, document_ids_json TEXT NOT NULL DEFAULT '[]',
+  errors_json TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL, finished_at TEXT
+);
 CREATE VIRTUAL TABLE IF NOT EXISTS chunk_fts USING fts5(
   chunk_id UNINDEXED, tokens
 );
@@ -124,6 +135,29 @@ def _connect() -> sqlite3.Connection:
     return conn
 
 
+def _migrate(conn: sqlite3.Connection) -> None:
+    """旧库增量迁移：新增列 / 新表（幂等）。"""
+    additions = {
+        "asset_document": [
+            ("parser", "TEXT"),
+            ("parse_warnings_json", "TEXT NOT NULL DEFAULT '[]'"),
+            ("quality_json", "TEXT NOT NULL DEFAULT '{}'"),
+            ("needs_review", "INTEGER NOT NULL DEFAULT 0"),
+            ("updated_at", "TEXT"),
+        ],
+        "document_chunk": [
+            ("locator_json", "TEXT NOT NULL DEFAULT '{}'"),
+            ("chunk_type", "TEXT NOT NULL DEFAULT 'text'"),
+            ("review_status", "TEXT NOT NULL DEFAULT 'auto'"),
+        ],
+    }
+    for table, cols in additions.items():
+        existing = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for name, ddl in cols:
+            if name not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")
+
+
 def init_db() -> None:
     global _initialized
     with _lock:
@@ -131,6 +165,7 @@ def init_db() -> None:
             return
         conn = _connect()
         conn.executescript(SCHEMA)
+        _migrate(conn)
         conn.commit()
         conn.close()
         _initialized = True

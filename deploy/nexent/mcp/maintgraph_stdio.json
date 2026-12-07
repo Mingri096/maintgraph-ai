@@ -1,0 +1,15 @@
+{
+  "_comment": "备用：Nexent 宿主机直连 stdio（不经 Docker）。需先在本机 8000 端口启动 knowledge-service。",
+  "mcpServers": {
+    "maintgraph-ai": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-X", "utf8", "mcp-server/server.py"],
+      "cwd": ".",
+      "environment": {
+        "MAINTGRAPH_API": "http://127.0.0.1:8000",
+        "MCP_TRANSPORT": "stdio"
+      }
+    }
+  }
+}

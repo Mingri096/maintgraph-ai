@@ -1,0 +1,49 @@
+name: maintgraph-ai-nexent
+
+# 供 Nexent 调用的机维智链服务栈（知识服务 + MCP SSE 服务）。
+# 用法（在 deploy 目录）：
+#   docker compose -f docker-compose.nexent.yml up --build -d
+#   curl http://127.0.0.1:8000/api/v1/healthz
+# Nexent 侧 MCP 地址：
+#   Linux/Nexent 同网：http://maintgraph-mcp:8765/sse （把本 compose 接入 Nexent 的 docker 网络，见 README）
+#   Windows/Mac 同机：http://host.docker.internal:8765/sse
+services:
+  knowledge-service:
+    build:
+      context: ..
+      dockerfile: knowledge-service/Dockerfile
+    image: maintgraph/knowledge-service:0.2.0
+    container_name: maintgraph-knowledge-service
+    environment:
+      MAINTGRAPH_ENV: demo
+      # DEEPSEEK_API_KEY: ""   # 需要 LLM 归纳时填入；不填则内部走确定性规则模板
+    ports:
+      - "8000:8000"
+    volumes:
+      - maintgraph-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/healthz')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+
+  mcp-server:
+    build:
+      context: ..
+      dockerfile: mcp-server/Dockerfile
+    image: maintgraph/mcp-server:0.2.0
+    container_name: maintgraph-mcp
+    environment:
+      MAINTGRAPH_API: http://knowledge-service:8000
+      MCP_TRANSPORT: sse
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8765"
+    ports:
+      - "8765:8765"
+    depends_on:
+      knowledge-service:
+        condition: service_healthy
+
+volumes:
+  maintgraph-data:

@@ -20,7 +20,7 @@ from .config import UPLOAD_DIR
 from .services import evaluation, workorders
 from .services.diagnosis import run_diagnosis
 from .services.graph import query_equipment_graph
-from .services.ingest import ingest_file, now
+from .services.ingest import ingest_file, ingest_paths, now
 from .services.retrieval import ensure_index, get_index, knowledge_version
 from .services.llm import enabled as llm_enabled
 
@@ -123,6 +123,18 @@ class ProposeIn(BaseModel):
     equipment_id: str | None = None
     evidence_ids: list[str] = Field(default_factory=list)
     proposer: str = "agent"
+
+
+class IngestPathsIn(BaseModel):
+    equipment_id: str
+    paths: list[str] = Field(min_length=1)
+    version: str = "v1"
+
+
+class AssetReviewIn(BaseModel):
+    reviewer: str = "maintenance.lead"
+    approve: bool = True
+    note: str = ""
 
 
 # ---------------- 基础 ----------------
@@ -237,6 +249,124 @@ def asset_status(asset_id: str, request: Request):
         "id": asset_id, "status": doc["status"], "chunks": chunks["c"],
         "evidence": evidence["c"], "title": doc["title"], "uploaded_at": doc["uploaded_at"],
     })
+
+
+def _asset_row(asset_id: str) -> dict[str, Any]:
+    doc = db.query_one("SELECT * FROM asset_document WHERE id=?", (asset_id,))
+    if not doc:
+        raise HTTPException(404, f"文档不存在：{asset_id}")
+    doc["quality"] = db.loads(doc.pop("quality_json"), {})
+    doc["parse_warnings"] = db.loads(doc.pop("parse_warnings_json"), [])
+    doc["stale"] = bool(doc.get("stale"))
+    doc["needs_review"] = bool(doc.get("needs_review"))
+    doc.pop("sha256", None)
+    return doc
+
+
+@app.get("/api/v1/assets/{asset_id}")
+def asset_detail(asset_id: str, request: Request):
+    doc = _asset_row(asset_id)
+    chunk_rows = db.query(
+        "SELECT id, heading, page_no, locator_json, chunk_type, review_status, text "
+        "FROM document_chunk WHERE document_id=? ORDER BY seq",
+        (asset_id,),
+    )
+    chunks = []
+    type_counts: dict[str, int] = {}
+    for row in chunk_rows:
+        locator = db.loads(row.pop("locator_json"), {})
+        type_counts[row["chunk_type"]] = type_counts.get(row["chunk_type"], 0) + 1
+        text = row.pop("text") or ""
+        row["locator"] = locator
+        row["preview"] = text[:300]
+        chunks.append(row)
+    ev = db.query_one("SELECT COUNT(*) c FROM evidence WHERE document_id=?", (asset_id,))
+    return envelope(request, {
+        **doc,
+        "chunk_count": len(chunks),
+        "chunk_types": type_counts,
+        "evidence_count": ev["c"],
+        "chunks": chunks,
+    })
+
+
+@app.get("/api/v1/assets/{asset_id}/chunks")
+def asset_chunks(asset_id: str, request: Request):
+    _asset_row(asset_id)
+    rows = db.query(
+        "SELECT id, seq, heading, page_no, locator_json, chunk_type, review_status, text "
+        "FROM document_chunk WHERE document_id=? ORDER BY seq",
+        (asset_id,),
+    )
+    for r in rows:
+        r["locator"] = db.loads(r.pop("locator_json"), {})
+    return envelope(request, rows)
+
+
+@app.post("/api/v1/assets/{asset_id}/review")
+def review_asset(asset_id: str, body: AssetReviewIn, request: Request):
+    _asset_row(asset_id)
+    decision = "approved" if body.approve else "rejected"
+    with db.get_conn() as conn:
+        conn.execute(
+            "UPDATE asset_document SET needs_review=?, updated_at=? WHERE id=?",
+            (0 if body.approve else 1, now(), asset_id),
+        )
+        conn.execute(
+            "UPDATE document_chunk SET review_status=? WHERE document_id=?", (decision, asset_id)
+        )
+        conn.execute(
+            "INSERT INTO audit_log (id,actor,action,target_type,target_id,payload_json,created_at) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (
+                f"AUD-{uuid.uuid4().hex[:8].upper()}", body.reviewer,
+                f"asset.review.{decision}", "asset_document", asset_id,
+                db.dumps({"note": body.note}), now(),
+            ),
+        )
+    return envelope(request, {"id": asset_id, "review_status": decision,
+                              "needs_review": not body.approve,
+                              "reviewer": body.reviewer, "note": body.note})
+
+
+@app.post("/api/v1/assets/ingest")
+def ingest_assets(body: IngestPathsIn, request: Request):
+    eq = db.query_one("SELECT id FROM equipment WHERE id=? OR code=?", (body.equipment_id, body.equipment_id))
+    if not eq:
+        raise HTTPException(404, f"设备不存在：{body.equipment_id}")
+    repo_root = pathlib.Path(__file__).resolve().parents[2]
+    resolved: list[pathlib.Path] = []
+    missing: list[str] = []
+    for raw in body.paths:
+        p = pathlib.Path(raw)
+        candidates = [p] if p.is_absolute() else [repo_root / p, pathlib.Path.cwd() / p]
+        hit = next((c for c in candidates if c.is_file()), None)
+        if hit is None:
+            missing.append(raw)
+        else:
+            resolved.append(hit.resolve())
+    if missing:
+        raise HTTPException(400, f"以下路径不存在：{missing}")
+    return envelope(request, ingest_paths(eq["id"], resolved, version=body.version))
+
+
+@app.get("/api/v1/ingest/jobs/{job_id}")
+def ingest_job_detail(job_id: str, request: Request):
+    row = db.query_one("SELECT * FROM ingest_job WHERE id=?", (job_id,))
+    if not row:
+        raise HTTPException(404, f"入库任务不存在：{job_id}")
+    row["document_ids"] = db.loads(row.pop("document_ids_json"), [])
+    row["errors"] = db.loads(row.pop("errors_json"), [])
+    return envelope(request, row)
+
+
+@app.post("/api/v1/assets/rebuild-index")
+def rebuild_index(request: Request):
+    ensure_index()
+    chunks = db.query_one("SELECT COUNT(*) c FROM document_chunk")["c"]
+    evidence = db.query_one("SELECT COUNT(*) c FROM evidence")["c"]
+    return envelope(request, {"status": "rebuilt", "chunks": chunks,
+                              "evidence": evidence, "knowledge_version": knowledge_version()})
 
 
 # ---------------- 检索 / 图谱 / 案例 ----------------

@@ -1,0 +1,11 @@
+{
+  "_comment": "Nexent 控制台「MCP 服务」→ 添加 SSE 服务时的推荐配置（Windows/macOS 同机部署）。若 Nexent 与机维智链服务位于同一 docker 网络，把 url 换成 http://maintgraph-mcp:8765/sse。",
+  "mcpServers": {
+    "maintgraph-ai": {
+      "type": "sse",
+      "url": "http://host.docker.internal:8765/sse",
+      "timeout": 60,
+      "description": "机维智链：设备档案、四通道证据检索、维修案例、知识图谱与受控写工具（7 个）"
+    }
+  }
+}
