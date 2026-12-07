@@ -1,0 +1,18 @@
+{
+  "id": "WO-282CE36CCF",
+  "code": "WO-20261208-6CCF",
+  "equipment_id": "EQ-CK6150",
+  "run_id": "RUN-7F3DC845E8",
+  "candidate_rank": 1,
+  "title": "数控车床 CK-6150（合成）：润滑脂不足 排查与处置",
+  "description": "诊断运行：RUN-7F3DC845E8（状态 sufficient）\n候选故障：润滑脂不足（rank 1，score 0.575）\n建议检查项：\n- 检查润滑脂状态与加注量\n- 更换润滑脂 LG-2 后空载复测温升\n支持证据：\n- EV-DOC-6084742B84-0004\n- EV-DOC-062DEA76BE-0004\n- EV-DOC-A39AD73CCC-0004\n- EV-DOC-69B14FA594-0001\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
+  "safety": "low",
+  "status": "draft",
+  "created_by": "acceptance-local",
+  "approved_by": null,
+  "created_at": "2026-12-08T00:31:21+08:00",
+  "parts": [
+    "更换润滑脂 LG-2"
+  ],
+  "tools": []
+}

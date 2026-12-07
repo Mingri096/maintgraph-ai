@@ -126,6 +126,7 @@ def submit_feedback(
             "parts_used": parts_used or [],
             "outcome": outcome,
             "duration_minutes": duration_minutes,
+            "evidence_ids": evidence_refs or [],
         }),
         "source_feedback_id": fb_id, "status": PENDING, "reviewer": None,
         "comment": None, "rollback_point": knowledge_version(),

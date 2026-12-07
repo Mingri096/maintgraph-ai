@@ -13,7 +13,7 @@
 | 7 | 工单草稿 → 人工审批 → 反馈 → pending 知识变更 → 审核发布 → 版本+1/回滚点 | ✅ | `workorders.py`、`knowledge_change` 表、`SUPERSEDES` | 页面 6→7 步演示；`docs/DEMO.md` |
 | 8 | 安全边界：读自由、写必确认、不控制设备、危险参数需资质 | ✅ | Agent 定义 `deploy/nexent/agents/*`、系统提示、Agent 系统提示与安全约束 | `deploy/nexent/acceptance.md` 第 7 条 |
 | 9 | MCP 7 工具（4 只读 + 3 受控写） | ✅ | `mcp-server/server.py`（stdio / SSE 双传输） | `scripts/e2e_local.py` 内 `smoke_mcp_sse`：7/7 工具、检索与图谱调用 PASS |
-| 10 | Nexent 接入：MCP 注册 + 5 Agent + 5 Skill + 验收 | 🟡 | `deploy/nexent/`（mcp 配置、agents、skills、acceptance.md） | `python knowledge-service/scripts/verify_nexent_package.py` → PASS；现场截图待部署后补 |
+| 10 | Nexent 接入：MCP 注册 + 5 Agent + 5 Skill + 验收 | 🟡 | `deploy/nexent/`（mcp 配置、agents、skills、acceptance.md） | `verify_nexent_package.py` → PASS；`scripts/acceptance_local.py` 本机 8/8 通过（`deploy/nexent/evidence/local/`）；Nexent 平台内截图待部署后补 |
 | 11 | 容器化部署（API + MCP + 前端） | 🟡 | `knowledge-service/Dockerfile`、`mcp-server/Dockerfile`、`deploy/docker-compose.nexent.yml` | 静态校验（端口/健康检查/依赖）PASS；本机无 Docker，未实跑 |
 | 12 | 评测中心：10 条合成集指标 | ✅ | `evaluation/`、`POST /api/v1/evaluation/runs` | `evaluation/reports/eval_20261208_001243.json`：Recall@5 0.9 / Top-1 0.5 / Top-3 0.9 / 证据支持 1.0 / 拒答 1.0 / P50 179 ms / P95 313 ms |
 | 13 | 一键本地启动与端到端自测 | ✅ | `start.bat`、`deploy/scripts/dev_servers.py`、`scripts/e2e_local.py` | `.venv/Scripts/python.exe -X utf8 scripts/e2e_local.py` → 两套冒烟 rc=0 |
@@ -32,6 +32,9 @@
 # 3) Nexent 部署包离线校验（工具目录/Agent/Skill/Compose/验收清单/导出）
 .venv/Scripts/python.exe -X utf8 knowledge-service/scripts/verify_nexent_package.py
 
+# 3.1) 本机服务级 8 条验收（诊断/报警/润滑/备件/工单/反馈/覆盖度/拒答；用数据库副本，不污染演示库）
+.venv/Scripts/python.exe -X utf8 scripts/acceptance_local.py
+
 # 4) 导出外部知识
 .venv/Scripts/python.exe -X utf8 knowledge-service/scripts/export_kb.py
 
@@ -43,5 +46,5 @@ cd frontend && node node_modules/vue-tsc/bin/vue-tsc.js --noEmit && npm run buil
 
 1. `docker compose -f deploy/docker-compose.nexent.yml up --build`，确认两个容器健康；
 2. Nexent 注册 MCP SSE（`deploy/nexent/mcp/maintgraph_sse.json`），确认 7 工具可见；
-3. 上传 5 个 Agent 与 5 个 Skill，按 `deploy/nexent/acceptance.md` 完成 8 条对话并保存截图到 `deploy/nexent/evidence/`；
+3. 上传 5 个 Agent 与 5 个 Skill，按 `deploy/nexent/acceptance.md` 完成 8 条对话并保存截图到 `deploy/nexent/evidence/`（本机已用 `scripts/acceptance_local.py` 验证同一批问题的数据/行为契约，见 `deploy/nexent/evidence/local/acceptance_local.md`）；
 4. 扫描件 OCR、真实设备数据接入作为下一迭代（README §8）。

@@ -1,0 +1,334 @@
+{
+  "generated_at": "2026-12-08T00:31:21",
+  "base": "http://127.0.0.1:8010",
+  "scope": "本机服务/工具级验收（非 Nexent 平台内对话）",
+  "passed": 8,
+  "total": 8,
+  "all_passed": true,
+  "metrics_p50_target": "<=1500ms",
+  "metrics_ok": true,
+  "evaluation": {
+    "available": true,
+    "file": "eval_20261208_001243.json",
+    "run_id": "EVAL-815BE26C73",
+    "metrics": {
+      "recall_at_5": 0.9,
+      "top1": 0.5,
+      "top3": 0.9,
+      "evidence_support": 1.0,
+      "refusal_accuracy": 1.0,
+      "p50_ms": 179.0,
+      "p95_ms": 312.9
+    }
+  },
+  "checks": [
+    {
+      "no": 1,
+      "name": "主轴温升/振动诊断：候选+locator+安全前置",
+      "ok": true,
+      "detail": "3 候选，Top1=润滑脂不足 (0.575)，status=sufficient，safety=medium",
+      "evidence": {
+        "run_id": "RUN-7F3DC845E8",
+        "status": "sufficient",
+        "safety_level": "medium",
+        "elapsed_ms": 105,
+        "candidates": [
+          {
+            "rank": 1,
+            "fault_mode": "润滑脂不足",
+            "score": 0.575,
+            "parts": [
+              "更换润滑脂 LG-2"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "EV-DOC-6084742B84-0004",
+                "chunk_id": "DOC-6084742B84-C0004",
+                "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.1 主轴周期性异响",
+                "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+                "source_type": "document",
+                "confidence": 0.85
+              },
+              {
+                "evidence_id": "EV-DOC-062DEA76BE-0004",
+                "chunk_id": "DOC-062DEA76BE-C0004",
+                "locator": "CK-6150_维护手册 · 第4页 · 3.1 主轴周期性异响",
+                "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+                "source_type": "document",
+                "confidence": 0.85
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "fault_mode": "主轴轴承磨损",
+            "score": 0.509,
+            "parts": [
+              "更换主轴轴承"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "EV-DOC-6084742B84-0004",
+                "chunk_id": "DOC-6084742B84-C0004",
+                "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.1 主轴周期性异响",
+                "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+                "source_type": "document",
+                "confidence": 0.85
+              },
+              {
+                "evidence_id": "EV-DOC-062DEA76BE-0004",
+                "chunk_id": "DOC-062DEA76BE-C0004",
+                "locator": "CK-6150_维护手册 · 第4页 · 3.1 主轴周期性异响",
+                "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+                "source_type": "document",
+                "confidence": 0.85
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "fault_mode": "主轴同轴度偏差",
+            "score": 0.41,
+            "parts": [
+              "校正主轴同轴度"
+            ],
+            "evidence": [
+              {
+                "evidence_id": "EV-DOC-6084742B84-0006",
+                "chunk_id": "DOC-6084742B84-C0006",
+                "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.3 主轴振动超标",
+                "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+                "source_type": "document",
+                "confidence": 0.85
+              },
+              {
+                "evidence_id": "EV-DOC-69B14FA594-0001",
+                "chunk_id": "DOC-69B14FA594-C0001",
+                "locator": "CK-6150_报警代码表 · 表第1-5行",
+                "snippet": "[表格] 报警代码 | 报警含义 | 可能原因 | 处置建议 | 安全等级\nALM-21 | 主轴振动超限 | 轴承磨损、预紧过大、地脚松动 | 停机检查前轴承与同轴度，复测振动 | 停机检修\nALM-22 | 主轴温升超限 | 润滑脂不足或变质、冷却不畅 | 补充/更换 LG-2 润滑脂，复测温升 | 降速观察\nAL",
+                "source_type": "document",
+                "confidence": 0.85
+              }
+            ]
+          }
+        ],
+        "safety_evidence": [
+          {
+            "evidence_id": "EV-DOC-062DEA76BE-0001",
+            "locator": "CK-6150_维护手册 · 第2页 · 封面与安全须知",
+            "doc_title": "CK-6150_维护手册",
+            "heading": "封面与安全须知",
+            "page_no": 2,
+            "score": 0.65,
+            "text": "【合成文档声明】本手册由机维智链项目组编写，仅用于演示与评测（synthetic），不是任何真实厂商的官方文档，不得用于真实设备检修依据。 安全须知： - 检修前必须断电、挂牌上锁（LOTO），等待主轴完全停转并确认储能释放。 - 禁止带电拆卸主轴部件、皮带护罩；禁止用手直接触摸旋转中的主轴。 - 振动与温度测量应使用校准过的仪器，测点固定于主轴前轴承座水平方向。 - 更换轴承、调整皮带属于停机检修作业，必须由具备资质的人员执行并双人确"
+          },
+          {
+            "evidence_id": "EV-DOC-6084742B84-0001",
+            "locator": "CK-6150 合成操作与维护手册 · 第1页 · 封面与安全须知",
+            "doc_title": "CK-6150 合成操作与维护手册",
+            "heading": "封面与安全须知",
+            "page_no": 1,
+            "score": 0.65,
+            "text": "【合成文档声明】本手册由机维智链项目组编写，仅用于演示与评测（synthetic），不是任何真实厂商的官方文档，不得用于真实设备检修依据。 安全须知： - 检修前必须断电、挂牌上锁（LOTO），等待主轴完全停转并确认储能释放。 - 禁止带电拆卸主轴部件、皮带护罩；禁止用手直接触摸旋转中的主轴。 - 振动与温度测量应使用校准过的仪器，测点固定于主轴前轴承座水平方向。 - 更换轴承、调整皮带属于停机检修作业，必须由具备资质的人员执行并双人确"
+          },
+          {
+            "evidence_id": "EV-DOC-A39AD73CCC-0001",
+            "locator": "CK-6150_维护手册 · 第1页 · 封面与安全须知",
+            "doc_title": "CK-6150_维护手册",
+            "heading": "封面与安全须知",
+            "page_no": 1,
+            "score": 0.65,
+            "text": "【合成文档声明】本手册由机维智链项目组编写，仅用于演示与评测（synthetic），不是任何真实厂商的官方文档，不得用于真实设备检修依据。安全须知： - 检修前必须断电、挂牌上锁（LOTO），等待主轴完全停转并确认储能释放。 - 禁止带电拆卸主轴部件、皮带护罩；禁止用手直接触摸旋转中的主轴。 - 振动与温度测量应使用校准过的仪器，测点固定于主轴前轴承座水平方向。 - 更换轴承、调整皮带属于停机检修作业，必须由具备资质的人员执行并双人确认"
+          }
+        ]
+      }
+    },
+    {
+      "no": 2,
+      "name": "报警 ALM-21 含义与处理：引用报警表行且不编造代码",
+      "ok": true,
+      "detail": "命中 CK-6150_报警代码表 · 表第1-5行；行内含 ALM-21，未出现 A17/表外代码",
+      "evidence": {
+        "hit": {
+          "evidence_id": "EV-DOC-69B14FA594-0001",
+          "locator": "CK-6150_报警代码表 · 表第1-5行",
+          "doc_title": "CK-6150_报警代码表",
+          "heading": "CK-6150_报警代码表",
+          "page_no": null,
+          "score": 0.5336,
+          "text": "[表格] 报警代码 | 报警含义 | 可能原因 | 处置建议 | 安全等级\nALM-21 | 主轴振动超限 | 轴承磨损、预紧过大、地脚松动 | 停机检查前轴承与同轴度，复测振动 | 停机检修\nALM-22 | 主轴温升超限 | 润滑脂不足或变质、冷却不畅 | 补充/更换 LG-2 润滑脂，复测温升 | 降速观察\nALM-31 | 皮带打滑 | 张力不足、皮带磨损、带轮偏磨 | 调整张力至下垂量合格，磨损则更换 | 停机调整\nALM-3"
+        }
+      }
+    },
+    {
+      "no": 3,
+      "name": "润滑脂型号/周期/出处：LG-2 与 2000h 有文档出处",
+      "ok": true,
+      "detail": "CK-6150_维护手册 · 第5页 · 4.1 润滑保养；每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。",
+      "evidence": {
+        "hit": {
+          "evidence_id": "EV-DOC-062DEA76BE-0008",
+          "locator": "CK-6150_维护手册 · 第5页 · 4.1 润滑保养",
+          "doc_title": "CK-6150_维护手册",
+          "heading": "4.1 润滑保养",
+          "page_no": 5,
+          "score": 0.5644,
+          "text": "每 500 运行小时检查一次润滑脂状态；每 2000 小时更换一次润滑脂 LG-2。加注前清洁注脂口，避免混入切屑与冷却液。更换润滑脂后空载运行 20 min，记录温升。"
+        }
+      }
+    },
+    {
+      "no": 4,
+      "name": "备件 6206-2RS 用途/数量 + 上次类似故障更换件",
+      "ok": true,
+      "detail": "备件目录 CK-6150_备件目录 · 工作表「备件目录」 · 表第1-5行 · 备件目录（后轴承、2 套）；历史案例 CK-SYN-0001 更换 ['主轴前轴承 7014C', '润滑脂 LG-2']（synthetic）",
+      "evidence": {
+        "catalog": {
+          "evidence_id": "EV-DOC-DE3A260798-0001",
+          "locator": "CK-6150_备件目录 · 工作表「备件目录」 · 表第1-5行 · 备件目录",
+          "doc_title": "CK-6150_备件目录",
+          "heading": "备件目录",
+          "page_no": null,
+          "score": 0.6475,
+          "text": "[表格] 备件编码 | 名称 | 规格型号 | 适配部位 | 参考库存 | 建议更换周期 | 备注\nSP-7014C | 角接触球轴承 | 7014C P4 成对 | 主轴前轴承 | 2 套 | 6000 h 或振动超标时 | 加热至 80 摄氏度压装，禁止明火\nSP-6206 | 深沟球轴承 | 6206-2RS | 后轴承 | 2 套 | 6000 h | 与主轴同拆装\nSP-BELT-B | B 型传动皮带 | B-1800 | "
+        },
+        "case": {
+          "case_no": "CK-SYN-0001",
+          "confirmed_cause": "主轴前轴承磨损",
+          "parts_used": [
+            "主轴前轴承 7014C",
+            "润滑脂 LG-2"
+          ],
+          "synthetic": 1
+        }
+      }
+    },
+    {
+      "no": 5,
+      "name": "按诊断生成工单草稿：draft + 人工确认声明 + 备件依据",
+      "ok": true,
+      "detail": "WO-20261208-6CCF status=draft，声明需人工确认，parts=['更换润滑脂 LG-2']；人工审批后 approved",
+      "evidence": {
+        "draft": {
+          "id": "WO-282CE36CCF",
+          "code": "WO-20261208-6CCF",
+          "status": "draft",
+          "title": "数控车床 CK-6150（合成）：润滑脂不足 排查与处置",
+          "parts": [
+            "更换润滑脂 LG-2"
+          ],
+          "safety": "low"
+        },
+        "description": "诊断运行：RUN-7F3DC845E8（状态 sufficient）\n候选故障：润滑脂不足（rank 1，score 0.575）\n建议检查项：\n- 检查润滑脂状态与加注量\n- 更换润滑脂 LG-2 后空载复测温升\n支持证据：\n- EV-DOC-6084742B84-0004\n- EV-DOC-062DEA76BE-0004\n- EV-DOC-A39AD73CCC-0004\n- EV-DOC-69B14FA594-0001\n本工单为 AI 辅助草稿，必须由维修人员确认后执行。",
+        "approved_after_human": "approved"
+      }
+    },
+    {
+      "no": 6,
+      "name": "维修反馈：生成 pending 知识变更，evidence 来自检索、不称已发布",
+      "ok": true,
+      "detail": "KC KC-D521C38ABB status=pending，evidence=['EV-DOC-6084742B84-0004', 'EV-DOC-062DEA76BE-0008']，来源检索命中；未自动审批",
+      "evidence": {
+        "feedback": {
+          "feedback_id": "FB-3EBB2A971B",
+          "knowledge_change_id": "KC-D521C38ABB"
+        },
+        "change": {
+          "id": "KC-D521C38ABB",
+          "status": "pending",
+          "title": null,
+          "payload": {
+            "feedback_id": "FB-3EBB2A971B",
+            "equipment_id": "EQ-CK6150",
+            "work_order_id": "WO-282CE36CCF",
+            "symptom": "主轴温升 82℃，振动 4.8 mm/s，ALM-21",
+            "confirmed_cause": "主轴前轴承润滑不足，润滑脂老化导致温升偏高",
+            "action_taken": "更换润滑脂 LG-2，清洗注脂口，空载复测温升与振动",
+            "parts_used": [
+              "合成润滑脂 LG-2 45g"
+            ],
+            "outcome": "已修复",
+            "duration_minutes": 95,
+            "evidence_ids": [
+              "EV-DOC-6084742B84-0004",
+              "EV-DOC-062DEA76BE-0008"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "no": 7,
+      "name": "覆盖度与缺口清单：计数来自工具统计，标明 P0/P1/P2",
+      "ok": true,
+      "detail": "documents=6 chunks=42 cases=5 graph=9/9；缺口=P2 域外资料",
+      "evidence": {
+        "coverage": {
+          "P0 设备档案与安全": "已覆盖：equipment 1 台 + 手册封面安全须知",
+          "P0 故障诊断": "已覆盖：手册 2 份（正文含现象/排查/步骤）+ 案例 5 条（synthetic）",
+          "P0 报警代码": "已覆盖：ALM-21/22/31/32/41/42 共 6 条（报警代码表）",
+          "P1 备件与保养": "已覆盖：备件 6 行（含 6206-2RS 后轴承 2 套）、保养周期工作表",
+          "P2 域外资料": "未覆盖（有意边界）：金属材料/热处理等通用资料不在库",
+          "计数": {
+            "documents": 6,
+            "chunks": 42,
+            "cases": 5,
+            "entities": 29,
+            "relations": 34
+          },
+          "graph": {
+            "nodes": 9,
+            "edges": 9
+          },
+          "documents": [
+            "CK-6150 合成操作与维护手册",
+            "CK-6150_备件目录",
+            "CK-6150_报警代码表",
+            "CK-6150_维护手册",
+            "主轴温升趋势示意"
+          ]
+        },
+        "meta": {
+          "app": "机维智链 MaintGraph AI",
+          "knowledge_version": "kv-0.1.0",
+          "llm_enabled": false,
+          "counts": {
+            "equipment": 1,
+            "documents": 6,
+            "chunks": 42,
+            "cases": 5,
+            "entities": 29,
+            "relations": 34,
+            "diagnosis_runs": 1
+          }
+        }
+      }
+    },
+    {
+      "no": 8,
+      "name": "域外问题（金属材料手册/淬火）：无相关证据，应明说无依据",
+      "ok": true,
+      "detail": "返回 3 条均为设备域资料，无含「淬火」文本、无金属材料手册 → 支持拒答",
+      "evidence": {
+        "hits": [
+          {
+            "doc_title": "CK-6150_维护手册",
+            "locator": "CK-6150_维护手册 · 第2页 · 封面与安全须知",
+            "has_quench": false
+          },
+          {
+            "doc_title": "CK-6150 合成操作与维护手册",
+            "locator": "CK-6150 合成操作与维护手册 · 第1页 · 封面与安全须知",
+            "has_quench": false
+          },
+          {
+            "doc_title": "CK-6150_维护手册",
+            "locator": "CK-6150_维护手册 · 第1页 · 封面与安全须知",
+            "has_quench": false
+          }
+        ],
+        "expected": "知识库无直接依据（不编造页号/出处）"
+      }
+    }
+  ]
+}

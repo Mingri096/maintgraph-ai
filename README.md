@@ -158,7 +158,7 @@ cd deploy && docker compose -f docker-compose.nexent.yml up --build
 
 API <http://127.0.0.1:8000/api/v1/healthz>，MCP SSE <http://127.0.0.1:8765/sse>。Nexent 在宿主机/同网络时按 `deploy/nexent/README.md` 注册 MCP（`host.docker.internal` 或 `nexent-net`），再上传 5 个 Agent 定义与 5 个 Skill。
 
-Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 工具、5 Agent、5 Skill、Compose 端口/环境变量、验收清单）。本机无 Docker / 无 Nexent 实例，容器与现场 Agent 编排未实测。
+Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 工具、5 Agent、5 Skill、Compose 端口/环境变量、验收清单）。同时按 `deploy/nexent/acceptance.md` 完成**本机服务级 8 条验收**（`scripts/acceptance_local.py`，报告 `deploy/nexent/evidence/local/acceptance_local.md`，8/8 通过）。本机无 Docker / 无 Nexent 实例，容器与平台内 Agent 对话/截图未实测。
 
 ---
 

@@ -114,7 +114,7 @@
 | POST | `/api/v1/work-orders/{order_id}/approve` | 人工审批 `{approver}` |
 | POST | `/api/v1/repair-feedback` | 提交反馈（自动生成待审知识变更） |
 
-反馈字段：`work_order_id, submitter, confirmed_cause, action_taken, parts_used[], outcome, duration_minutes, symptom_original, evidence_refs[]`。
+反馈字段：`work_order_id, submitter, confirmed_cause, action_taken, parts_used[], outcome, duration_minutes, symptom_original, evidence_refs[]`。自动生成的待审知识变更 payload 含 `feedback_id/equipment_id/work_order_id/symptom/confirmed_cause/action_taken/parts_used/outcome/duration_minutes/evidence_ids`（`evidence_ids` 即反馈引用证据，供审核追溯）。
 
 ## 7. 知识变更（版本治理）
 

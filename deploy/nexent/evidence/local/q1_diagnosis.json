@@ -1,0 +1,403 @@
+{
+  "run_id": "RUN-7F3DC845E8",
+  "equipment": {
+    "id": "EQ-CK6150",
+    "code": "CK-6150",
+    "name": "数控车床 CK-6150（合成）",
+    "model": "CK-6150"
+  },
+  "input": {
+    "equipment_id": "EQ-CK6150",
+    "symptom_text": "加工时主轴温升到 82℃，振动 4.8 mm/s，出现 ALM-21 报警",
+    "alarm_code": "ALM-21",
+    "measurements": {
+      "vibration_mm_s": 4.8,
+      "spindle_temp_c": 82
+    },
+    "operating_hours": "12000 h",
+    "last_maintenance": "2026-10-20 更换合成润滑脂 LG-2"
+  },
+  "status": "sufficient",
+  "candidates": [
+    {
+      "rank": 1,
+      "fault_mode": "润滑脂不足",
+      "reasoning_summary": "检索到 4 条文档证据、2 条案例证据；文本相关度 0.60，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
+      "supporting_evidence_ids": [
+        "EV-DOC-6084742B84-0004",
+        "EV-DOC-062DEA76BE-0004",
+        "EV-DOC-A39AD73CCC-0004",
+        "EV-DOC-69B14FA594-0001"
+      ],
+      "contradicting_evidence_ids": [
+        "DOC-6084742B84-C0001",
+        "DOC-6084742B84-C0003",
+        "DOC-6084742B84-C0004"
+      ],
+      "missing_information": [],
+      "next_checks": [
+        "检查润滑脂状态与加注量",
+        "更换润滑脂 LG-2 后空载复测温升"
+      ],
+      "safety_level": "low",
+      "score": 0.575,
+      "scores_detail": {
+        "sim_text": 0.6,
+        "sim_case": 0.5,
+        "graph_prox": 0.25,
+        "evidence_strength": 1.0,
+        "risk_penalty": 0.1
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-DOC-6084742B84-0004",
+          "chunk_id": "DOC-6084742B84-C0004",
+          "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-062DEA76BE-0004",
+          "chunk_id": "DOC-062DEA76BE-C0004",
+          "locator": "CK-6150_维护手册 · 第4页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-A39AD73CCC-0004",
+          "chunk_id": "DOC-A39AD73CCC-C0004",
+          "locator": "CK-6150_维护手册 · 第3页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-69B14FA594-0001",
+          "chunk_id": "DOC-69B14FA594-C0001",
+          "locator": "CK-6150_报警代码表 · 表第1-5行",
+          "snippet": "[表格] 报警代码 | 报警含义 | 可能原因 | 处置建议 | 安全等级\nALM-21 | 主轴振动超限 | 轴承磨损、预紧过大、地脚松动 | 停机检查前轴承与同轴度，复测振动 | 停机检修\nALM-22 | 主轴温升超限 | 润滑脂不足或变质、冷却不畅 | 补充/更换 LG-2 润滑脂，复测温升 | 降速观察\nAL",
+          "source_type": "document",
+          "confidence": 0.85
+        }
+      ],
+      "case_evidence": [
+        "DOC-6084742B84-C0003",
+        "DOC-6084742B84-C0005"
+      ],
+      "fault_mode_id": "FM-LUBE-LOW",
+      "parts": [
+        "更换润滑脂 LG-2"
+      ]
+    },
+    {
+      "rank": 2,
+      "fault_mode": "主轴轴承磨损",
+      "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.78，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
+      "supporting_evidence_ids": [
+        "EV-DOC-6084742B84-0004",
+        "EV-DOC-062DEA76BE-0004",
+        "EV-DOC-A39AD73CCC-0004",
+        "EV-DOC-6084742B84-0006"
+      ],
+      "contradicting_evidence_ids": [],
+      "missing_information": [],
+      "next_checks": [
+        "检查润滑脂状态与加注量",
+        "更换润滑脂 LG-2 后空载复测温升"
+      ],
+      "safety_level": "medium",
+      "score": 0.509,
+      "scores_detail": {
+        "sim_text": 0.78,
+        "sim_case": 0.5,
+        "graph_prox": 0.25,
+        "evidence_strength": 1.0,
+        "risk_penalty": 0.5
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-DOC-6084742B84-0004",
+          "chunk_id": "DOC-6084742B84-C0004",
+          "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-062DEA76BE-0004",
+          "chunk_id": "DOC-062DEA76BE-C0004",
+          "locator": "CK-6150_维护手册 · 第4页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-A39AD73CCC-0004",
+          "chunk_id": "DOC-A39AD73CCC-C0004",
+          "locator": "CK-6150_维护手册 · 第3页 · 3.1 主轴周期性异响",
+          "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-6084742B84-0006",
+          "chunk_id": "DOC-6084742B84-C0006",
+          "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.3 主轴振动超标",
+          "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        }
+      ],
+      "case_evidence": [
+        "DOC-6084742B84-C0001",
+        "DOC-6084742B84-C0003",
+        "DOC-6084742B84-C0004"
+      ],
+      "fault_mode_id": "FM-BEARING-WEAR",
+      "parts": [
+        "更换主轴轴承"
+      ]
+    },
+    {
+      "rank": 3,
+      "fault_mode": "主轴同轴度偏差",
+      "reasoning_summary": "检索到 4 条文档证据、3 条案例证据；文本相关度 0.45，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。",
+      "supporting_evidence_ids": [
+        "EV-DOC-6084742B84-0006",
+        "EV-DOC-69B14FA594-0001",
+        "EV-DOC-062DEA76BE-0006",
+        "EV-DOC-A39AD73CCC-0006"
+      ],
+      "contradicting_evidence_ids": [],
+      "missing_information": [],
+      "next_checks": [
+        "检查润滑脂状态与加注量",
+        "更换润滑脂 LG-2 后空载复测温升"
+      ],
+      "safety_level": "medium",
+      "score": 0.41,
+      "scores_detail": {
+        "sim_text": 0.45,
+        "sim_case": 0.5,
+        "graph_prox": 0.25,
+        "evidence_strength": 1.0,
+        "risk_penalty": 0.5
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "EV-DOC-6084742B84-0006",
+          "chunk_id": "DOC-6084742B84-C0006",
+          "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.3 主轴振动超标",
+          "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-69B14FA594-0001",
+          "chunk_id": "DOC-69B14FA594-C0001",
+          "locator": "CK-6150_报警代码表 · 表第1-5行",
+          "snippet": "[表格] 报警代码 | 报警含义 | 可能原因 | 处置建议 | 安全等级\nALM-21 | 主轴振动超限 | 轴承磨损、预紧过大、地脚松动 | 停机检查前轴承与同轴度，复测振动 | 停机检修\nALM-22 | 主轴温升超限 | 润滑脂不足或变质、冷却不畅 | 补充/更换 LG-2 润滑脂，复测温升 | 降速观察\nAL",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-062DEA76BE-0006",
+          "chunk_id": "DOC-062DEA76BE-C0006",
+          "locator": "CK-6150_维护手册 · 第4页 · 3.3 主轴振动超标",
+          "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        },
+        {
+          "evidence_id": "EV-DOC-A39AD73CCC-0006",
+          "chunk_id": "DOC-A39AD73CCC-C0006",
+          "locator": "CK-6150_维护手册 · 第3页 · 3.3 主轴振动超标",
+          "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+          "source_type": "document",
+          "confidence": 0.85
+        }
+      ],
+      "case_evidence": [
+        "DOC-6084742B84-C0001",
+        "DOC-6084742B84-C0003",
+        "DOC-6084742B84-C0006"
+      ],
+      "fault_mode_id": "FM-ALIGN",
+      "parts": [
+        "校正主轴同轴度"
+      ]
+    }
+  ],
+  "limitations": [
+    "本次运行基于合成设备与合成资料（synthetic），不代表真实设备结论。",
+    "诊断仅依据知识库中已入库的文档与案例证据，未接入实时传感器。",
+    "未配置 DEEPSEEK_API_KEY，当前为检索证据模式，未启用大模型归纳。"
+  ],
+  "next_checks": [
+    "检查润滑脂状态与加注量",
+    "更换润滑脂 LG-2 后空载复测温升"
+  ],
+  "safety_level": "medium",
+  "refusal_reason": "",
+  "agent_version": "diag-agent-0.1.0",
+  "knowledge_version": "kv-0.1.0",
+  "elapsed_ms": 105,
+  "created_at": "2026-12-08T00:31:20+08:00",
+  "retrieval": {
+    "top_evidence": [
+      {
+        "evidence_id": "EV-DOC-6084742B84-0004",
+        "chunk_id": "DOC-6084742B84-C0004",
+        "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.1 主轴周期性异响",
+        "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+        "scores": {
+          "bm25": 1.0,
+          "vector": 1.0,
+          "case": 1.0,
+          "graph": 0.0,
+          "fused": 0.85
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-062DEA76BE-0004",
+        "chunk_id": "DOC-062DEA76BE-C0004",
+        "locator": "CK-6150_维护手册 · 第4页 · 3.1 主轴周期性异响",
+        "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+        "scores": {
+          "bm25": 1.0,
+          "vector": 1.0,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.65
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-A39AD73CCC-0004",
+        "chunk_id": "DOC-A39AD73CCC-C0004",
+        "locator": "CK-6150_维护手册 · 第3页 · 3.1 主轴周期性异响",
+        "snippet": "现象：主轴旋转时出现与转速相关的周期性异响，常伴随温升偏快。排查顺序：先确认异响频率是否随转速线性变化；再测量前轴承座振动与温度；检查润滑脂是否变色、结块或缺失；最后用听诊或频谱判断是否为轴承滚道损伤。若振动值超过报警限并出现 ALM-21 报警，应停机检查轴承。",
+        "scores": {
+          "bm25": 1.0,
+          "vector": 1.0,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.65
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-6084742B84-0006",
+        "chunk_id": "DOC-6084742B84-C0006",
+        "locator": "CK-6150 合成操作与维护手册 · 第3页 · 3.3 主轴振动超标",
+        "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+        "scores": {
+          "bm25": 0.8872,
+          "vector": 0.6538,
+          "case": 0.6728,
+          "graph": 0.0,
+          "fused": 0.6179
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-69B14FA594-0001",
+        "chunk_id": "DOC-69B14FA594-C0001",
+        "locator": "CK-6150_报警代码表 · 表第1-5行",
+        "snippet": "[表格] 报警代码 | 报警含义 | 可能原因 | 处置建议 | 安全等级\nALM-21 | 主轴振动超限 | 轴承磨损、预紧过大、地脚松动 | 停机检查前轴承与同轴度，复测振动 | 停机检修\nALM-22 | 主轴温升超限 | 润滑脂不足或变质、冷却不畅 | 补充/更换 LG-2 润滑脂，复测温升 | 降速观察\nAL",
+        "scores": {
+          "bm25": 0.8709,
+          "vector": 0.7686,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.5252
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-062DEA76BE-0006",
+        "chunk_id": "DOC-062DEA76BE-C0006",
+        "locator": "CK-6150_维护手册 · 第4页 · 3.3 主轴振动超标",
+        "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+        "scores": {
+          "bm25": 0.8872,
+          "vector": 0.6538,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.4833
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-A39AD73CCC-0006",
+        "chunk_id": "DOC-A39AD73CCC-C0006",
+        "locator": "CK-6150_维护手册 · 第3页 · 3.3 主轴振动超标",
+        "snippet": "现象：振动速度有效值超过 4.5 mm/s（合成示例阈值），或加工表面出现振纹。常见原因包括轴承磨损、主轴同轴度偏差、皮带张力不均、地脚松动。应按由外到内的顺序排查：地脚与皮带、同轴度、轴承。",
+        "scores": {
+          "bm25": 0.8872,
+          "vector": 0.6538,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.4833
+        }
+      },
+      {
+        "evidence_id": "EV-DOC-062DEA76BE-0012",
+        "chunk_id": "DOC-062DEA76BE-C0012",
+        "locator": "CK-6150_维护手册 · 第6页 · 6 安全与质量要求",
+        "snippet": "更换轴承后必须记录：更换时间、轴承批次、紧固扭矩、空载振动与温升值、执行人与复核人。振动验收参考 ISO 10816 的思想（合成示例）：空载振动速度有效值不大于 4.5 mm/s 为正常，4.5 至 7.1 mm/s 应缩短巡检周期，超过 7.1 mm/s 应停机检修。所有检修必须遵循“AI 辅助、人工确认”的原则，",
+        "scores": {
+          "bm25": 0.4963,
+          "vector": 0.7064,
+          "case": 0.0,
+          "graph": 0.0,
+          "fused": 0.4067
+        }
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "CASE-8A7C6D43",
+        "case_no": "CK-SYN-0001",
+        "symptom": "主轴运转有周期性异响，前轴承座温升偏快，振动速度 5.2 mm/s，出现 ALM-21 报警",
+        "confirmed_cause": "主轴前轴承磨损",
+        "action": "更换主轴前轴承 7014C 一对，清洗轴承座，补充润滑脂 LG-2，扭矩 35 N·m 紧固",
+        "synthetic": true,
+        "score": 0.3224
+      },
+      {
+        "case_id": "CASE-333833D7",
+        "case_no": "CK-SYN-0004",
+        "symptom": "主轴振动超标，振动速度 6.0 mm/s，加工表面出现振纹",
+        "confirmed_cause": "主轴同轴度偏差",
+        "action": "重新校正主轴同轴度，复紧地脚螺栓",
+        "synthetic": true,
+        "score": 0.2169
+      },
+      {
+        "case_id": "CASE-4825AEFB",
+        "case_no": "CK-SYN-0002",
+        "symptom": "主轴温升偏快，运行 30 分钟温升约 25 K，润滑脂颜色发黑",
+        "confirmed_cause": "润滑脂不足",
+        "action": "更换润滑脂 LG-2，空载运行 20 分钟后复测",
+        "synthetic": true,
+        "score": 0.1284
+      },
+      {
+        "case_id": "CASE-6EECB9D9",
+        "case_no": "CK-SYN-0003",
+        "symptom": "切削时主轴转速波动，皮带处有异响，皮带表面发亮",
+        "confirmed_cause": "皮带张力异常",
+        "action": "调整皮带张力至下垂量 1.8 mm，三根皮带同时更换",
+        "synthetic": true,
+        "score": 0.097
+      },
+      {
+        "case_id": "CASE-D40DAB9B",
+        "case_no": "CK-SYN-0005",
+        "symptom": "主轴有轻微周期性异响，但润滑脂状态正常、温升正常",
+        "confirmed_cause": "皮带张力异常",
+        "action": "调整皮带张力，复测异响消失",
+        "synthetic": true,
+        "score": 0.0295
+      }
+    ]
+  }
+}
