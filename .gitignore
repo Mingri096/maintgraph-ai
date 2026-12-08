@@ -33,3 +33,8 @@ logs/
 .npmcache/
 pip-metadata-*/
 pip-unpack-*/
+
+# 本地工具二进制（不纳入版本控制）
+tools/
+# 抓取/临时工作区
+data/.tmp/
