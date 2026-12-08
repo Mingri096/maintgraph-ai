@@ -1,0 +1,187 @@
+{
+  "skills": {
+    "asset-ingestion": {
+      "skill_id": 7,
+      "name": "asset-ingestion",
+      "tool_ids": [
+        69,
+        70,
+        72
+      ]
+    },
+    "equipment-fault-triage": {
+      "skill_id": 8,
+      "name": "equipment-fault-triage",
+      "tool_ids": [
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    "knowledge-quality-audit": {
+      "skill_id": 9,
+      "name": "knowledge-quality-audit",
+      "tool_ids": [
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    "maintenance-plan-draft": {
+      "skill_id": 10,
+      "name": "maintenance-plan-draft",
+      "tool_ids": [
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    "repair-feedback-curation": {
+      "skill_id": 11,
+      "name": "repair-feedback-curation",
+      "tool_ids": [
+        70,
+        71,
+        74,
+        75
+      ]
+    }
+  },
+  "tool_map": {
+    "analyze_audio": 36,
+    "analyze_image": 37,
+    "aidp_search": 35,
+    "analyze_text_file": 38,
+    "analyze_video": 39,
+    "create_directory": 40,
+    "create_file": 41,
+    "datamate_search": 42,
+    "deepseek_search": 43,
+    "delete_directory": 44,
+    "delete_file": 45,
+    "dify_search": 46,
+    "exa_search": 48,
+    "get_email": 49,
+    "haotian_search": 50,
+    "idata_search": 51,
+    "ind_aidp_search": 52,
+    "knowledge_base_search": 53,
+    "linkup_search": 54,
+    "list_directory": 55,
+    "move_item": 56,
+    "mssql_database": 57,
+    "mysql_database": 58,
+    "postgres_database": 60,
+    "ragflow_search": 61,
+    "read_file": 62,
+    "send_email": 64,
+    "tavily_search": 66,
+    "terminal": 67,
+    "get_equipment_profile": 69,
+    "search_manual_evidence": 70,
+    "search_repair_cases": 71,
+    "query_equipment_graph": 72,
+    "create_work_order_draft": 73,
+    "submit_repair_feedback": 74,
+    "propose_knowledge_update": 75,
+    "local_test_tool_name": 76
+  },
+  "agents": {
+    "knowledge_agent": {
+      "agent_id": 4,
+      "version_no": 14,
+      "display_name": "知识检索 Agent",
+      "max_steps": 8,
+      "tool_ids": [
+        69,
+        72,
+        70,
+        71
+      ],
+      "skill_ids": [
+        7
+      ]
+    },
+    "diagnosis_agent": {
+      "agent_id": 5,
+      "version_no": 13,
+      "display_name": "故障诊断 Agent",
+      "max_steps": 8,
+      "tool_ids": [
+        69,
+        72,
+        77,
+        70,
+        71
+      ],
+      "skill_ids": [
+        8
+      ]
+    },
+    "maintenance_planner": {
+      "agent_id": 6,
+      "version_no": 13,
+      "display_name": "维修计划 Agent",
+      "max_steps": 8,
+      "tool_ids": [
+        73,
+        78,
+        77
+      ],
+      "skill_ids": [
+        10
+      ]
+    },
+    "knowledge_curator": {
+      "agent_id": 7,
+      "version_no": 13,
+      "display_name": "知识治理 Agent",
+      "max_steps": 8,
+      "tool_ids": [
+        79,
+        75,
+        74
+      ],
+      "skill_ids": [
+        9,
+        11
+      ]
+    },
+    "maintgraph_orchestrator": {
+      "agent_id": 8,
+      "version_no": 13,
+      "display_name": "总控编排器",
+      "max_steps": 12,
+      "tool_ids": [
+        73,
+        69,
+        75,
+        72,
+        70,
+        71,
+        74
+      ],
+      "related_agents": [
+        {
+          "agent_id": 4,
+          "version_no": 14
+        },
+        {
+          "agent_id": 5,
+          "version_no": 13
+        },
+        {
+          "agent_id": 6,
+          "version_no": 13
+        },
+        {
+          "agent_id": 7,
+          "version_no": 13
+        }
+      ]
+    }
+  }
+}

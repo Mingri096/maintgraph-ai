@@ -1,6 +1,6 @@
 """机维智链 MaintGraph AI · MCP 工具服务
 
-把知识服务的 7 个能力以 MCP 工具暴露给 Agent 平台（Nexent / Claude Desktop / 任意 MCP 客户端）：
+把知识服务的 10 个能力以 MCP 工具暴露给 Agent 平台（Nexent / Claude Desktop / 任意 MCP 客户端）：
 
 只读工具（初赛最小集至少 3 个）：
   1. get_equipment_profile     设备档案
@@ -11,7 +11,7 @@
 受控写入工具（写操作一律人工审批，不直接进正式区）：
   5. create_work_order_draft   生成工单草稿（draft）
   6. submit_repair_feedback    提交维修反馈（自动生成待审知识变更）
-  7. propose_knowledge_update  提交知识更新提案（pending）
+  7. propose_knowledge_update  提交知识更新提案（pending）\n  8. run_diagnosis             运行故障诊断（生成诊断运行 RUN-xxx）\n  9. list_work_orders           工单列表（draft/approved）\n  10. audit_knowledge_coverage  知识库覆盖度审计（P0-P2 缺口）
 
 启动：
   python mcp-server/server.py            # stdio，供 MCP 客户端拉起
@@ -139,16 +139,23 @@ def query_equipment_graph(equipment_id: str, max_hops: int = 2) -> dict:
 
 # ---------------- 受控写入工具 ----------------
 @mcp.tool()
-def create_work_order_draft(run_id: str, rank: int = 1, created_by: str = "mcp-agent") -> dict:
+def create_work_order_draft(run_id: str = "", rank: int = 1, created_by: str = "mcp-agent") -> dict:
     """从诊断报告生成工单草稿（受控写入：只创建 draft，需人工审批后才生效）。
 
     Args:
-        run_id: 诊断运行 ID，例如 RUN-XXXXXXXX。
+        run_id: 诊断运行 ID，例如 RUN-XXXXXXXX；留空或格式无效时自动采用最近一次诊断运行。
         rank: 采用第几候选（1-3），默认 1。
         created_by: 创建者标识。
     """
+    rid = (run_id or "").strip()
+    if not rid.upper().startswith("RUN-"):
+        rows = _call("GET", "/api/v1/diagnosis/runs")
+        rows = rows if isinstance(rows, list) else (rows or {}).get("runs") or (rows or {}).get("data") or []
+        rid = (rows[0] or {}).get("id", "") if rows else ""
+    if not rid:
+        raise ValueError("没有可用的诊断运行，请先调用 run_diagnosis 生成")
     return _call("POST", "/api/v1/work-orders/drafts",
-                 {"run_id": run_id, "rank": int(rank), "created_by": created_by})
+                 {"run_id": rid, "rank": int(rank), "created_by": created_by})
 
 
 @mcp.tool()
@@ -181,6 +188,61 @@ def submit_repair_feedback(
         "duration_minutes": duration_minutes, "symptom_original": symptom_original,
         "evidence_refs": evidence_refs or [],
     })
+
+
+@mcp.tool()
+def run_diagnosis(
+    equipment_id: str, symptom_text: str,
+    alarm_code: str | None = None, measurements: dict | None = None,
+    operating_context: str | None = None, operating_hours: str | None = None,
+    last_maintenance: str | None = None,
+) -> dict:
+    """运行一次故障诊断（生成诊断运行 RUN-xxxxxxxx，供开草稿引用）。
+
+    Args:
+        equipment_id: 设备 ID，例如 EQ-CK6150。
+        symptom_text: 现象描述（温度、振动、异响等）。
+        alarm_code: 报警代码，例如 ALM-21。
+        measurements: 测量值字典，例如 {"temperature_c": 82, "vibration_mm_s": 4.8}。
+        operating_context: 工况说明。
+        operating_hours: 运行小时数说明。
+        last_maintenance: 上次保养说明。
+    Returns:
+        {id, status, equipment, candidates:[{rank,fault_mode,score,...}], ...}
+        其中 id 形如 RUN-XXXXXXXX，可直接传给 create_work_order_draft 的 run_id。
+    """
+    payload = {
+        "equipment_id": equipment_id, "symptom_text": symptom_text,
+        "alarm_code": alarm_code, "measurements": measurements or {},
+        "operating_context": operating_context, "operating_hours": operating_hours,
+        "last_maintenance": last_maintenance,
+    }
+    return _call("POST", "/api/v1/diagnosis/runs", payload)
+
+
+@mcp.tool()
+def list_work_orders() -> dict:
+    """列出全部工单（含 draft/approved 状态），用于反馈类问题找到可引用的工单。
+
+    Returns:
+        {"work_orders": [{id,code,equipment_id,run_id,title,status,...}]}
+    """
+    data = _call("GET", "/api/v1/work-orders")
+    rows = data if isinstance(data, list) else (data or {}).get("work_orders") or data.get("data") or []
+    return {"work_orders": rows, "total": len(rows)}
+
+
+@mcp.tool()
+def audit_knowledge_coverage(equipment_id: str | None = None) -> dict:
+    """知识库覆盖度审计（只读）：统计文档/分块/图谱/案例覆盖，输出 P0-P1-P2 缺口与抽样。
+
+    Args:
+        equipment_id: 可选，限定设备，例如 EQ-CK6150。
+    Returns:
+        {documents, chunks, graph, cases, gaps:[{priority,title,detail,action}], sampling}
+    """
+    data = _call("GET", "/api/v1/knowledge/coverage" + (f"?equipment_id={equipment_id}" if equipment_id else ""))
+    return data
 
 
 @mcp.tool()

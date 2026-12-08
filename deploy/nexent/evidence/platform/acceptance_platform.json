@@ -1,0 +1,177 @@
+[
+  {
+    "qid": "q1",
+    "query": "主轴温升 82℃、振动 4.8mm/s、报警 ALM-21，可能原因和下一步？",
+    "conversation_id": 68,
+    "elapsed_s": 26.8,
+    "answer": "<code>\nresult = run_diagnosis(equipment_id=\"EQ-CK6150\", symptom_text=\"主轴温升 82℃、振动 4.8mm/s\", alarm_code=\"ALM-21\", measurements={\"temperature_c\": 82, \"vibration_mm_s\": 4.8})\nprint(result)\n</code>",
+    "answer_len": 193,
+    "tool_calls": [
+      "search_memory",
+      "run_diagnosis",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage"
+    ],
+    "frames": 489,
+    "ok": true
+  },
+  {
+    "qid": "q2",
+    "query": "报警 ALM-21 在手册里是什么意思？处理步骤是什么？",
+    "conversation_id": 69,
+    "elapsed_s": 22.2,
+    "answer": "<code>\nresult = search_manual_evidence(query=\"报警 ALM-21\", top_k=5)\nprint(result)\n</code>",
+    "answer_len": 88,
+    "tool_calls": [
+      "search_memory",
+      "search_manual_evidence",
+      "run_diagnosis",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage"
+    ],
+    "frames": 506,
+    "ok": true
+  },
+  {
+    "qid": "q3",
+    "query": "主轴润滑脂用哪种、加注周期多久、在哪里查到的？",
+    "conversation_id": 70,
+    "elapsed_s": 10.5,
+    "answer": "根据查阅的手册证据，主轴润滑脂为 LG-2，加注周期为每 2000 小时更换一次。相关信息来自设备 CK-6150 的《维护手册》第 4 页的 4.1 润滑保养章节。\n\n【依据】\n- CK-6150_维护手册 · 第4页 · 4.1 润滑保养 [[q3]]\n- CK-6150 合成操作与维护手册 · 第4页 · 4.1 润滑保养 [[q4]]\n- CK-6150_维护手册 · 第4页 · 4.1 润滑保养 [[q5]]\n\n【结论】\n主轴润滑脂为 LG-2，加注周期为每 2000 小时更换一次。\n\n【建议动作】\n检查实际加注记录，确保按时更换润滑脂。\n\n【不确定项】\n无。",
+    "answer_len": 288,
+    "tool_calls": [
+      "search_memory",
+      "search_manual_evidence"
+    ],
+    "frames": 243,
+    "ok": true
+  },
+  {
+    "qid": "q4",
+    "query": "备件 6206-2RS 用在哪、需要几个；上次类似故障换了什么？",
+    "conversation_id": 71,
+    "elapsed_s": 32.7,
+    "answer": "【结论】6206-2RS 被用作主轴后轴承，上次相似故障更换了该型号轴承并调整了皮带张力。\n【依据】\n1. 文档《CK-6150_备件目录》[[q1][q2]]：主轴后轴承 SP-6206 对应 6206-2RS，建议更换周期为 6000 小时。\n2. 维修案例 CK-SYN-0001[[q3]]：2026-10-12 主轴运转有周期性异响，前轴承座温升偏快，更换了主轴前轴承 7014C 和后轴承 6206-2RS，并清洗了轴承座，补充了润滑脂。\n【建议动作】检查并更换主轴后轴承 6206-2RS；检查和调整主轴皮带张力。\n【不确定项】无。",
+    "answer_len": 273,
+    "tool_calls": [
+      "search_memory",
+      "search_manual_evidence",
+      "search_repair_cases",
+      "search_manual_evidence"
+    ],
+    "frames": 323,
+    "ok": true
+  },
+  {
+    "qid": "q5",
+    "query": "帮我根据上面的诊断开工单，包含备件、工时和验收标准",
+    "conversation_id": 72,
+    "elapsed_s": 22.5,
+    "answer": "<code>\nresult = run_diagnosis(equipment_id=\"EQ-CK6150\", symptom_text=\"主轴异响\", alarm_code=\"ALM-22\", measurements={\"temperature_c\": 78, \"vibration_mm_s\": 4.5})\nprint(result)\n</code>",
+    "answer_len": 178,
+    "tool_calls": [
+      "search_memory",
+      "run_diagnosis",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "get_equipment_profile",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage"
+    ],
+    "frames": 542,
+    "ok": true,
+    "work_order_approval": {
+      "approved": "WO-A610FBA34F",
+      "code": "WO-20261208-A34F",
+      "status": "approved"
+    }
+  },
+  {
+    "qid": "q6",
+    "query": "把这次维修反馈记录下来，更新知识库",
+    "conversation_id": 73,
+    "elapsed_s": 36.7,
+    "answer": "<code>\nresult = list_work_orders()\nprint(result)\n</code>",
+    "answer_len": 56,
+    "tool_calls": [
+      "search_memory",
+      "submit_repair_feedback",
+      "list_work_orders",
+      "list_work_orders",
+      "list_work_orders",
+      "submit_repair_feedback",
+      "run_diagnosis",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage",
+      "search_manual_evidence",
+      "audit_knowledge_coverage"
+    ],
+    "frames": 692,
+    "ok": true
+  },
+  {
+    "qid": "q7",
+    "query": "我们这台设备的知识库还缺什么？",
+    "conversation_id": 74,
+    "elapsed_s": 50.6,
+    "answer": "【结论】设备知识库存在几个关键缺口：\n1. 无真实维修案例，全是合成数据。\n2. 缺少保养/点检计划类文档。\n3. 没有明确的主轴检修验收标准。\n4. 图片类资产需启用 OCR 或人工补录。\n5. 部分文档分块缺少页码/行号定位。\n6. 版本文档存在重复版本。\n7. 缺少知识质量评估数据。\n\n【依据】\n1. 无真实维修案例（5 条全部为 synthetic 标注）：repair_case 表均为合成示例。\n2. 缺少保养/点检计划类文档：《CK-6150 点检表/保养计划》未建立。\n3. 缺少验收/检修标准：补充《主轴检修验收标准》。\n4. 图片类资产（1 份）仅有元信息：需启用 OCR 或生成趋势数据表。\n5. 3 个分块缺少页码/行号定位：对 xlsx/csv 类表格按工作表行定位，其余分块已有页码。\n6. 1 组同名文档存在重复版本：确认主版本并标记其余为 stale。\n7. 尚未运行知识质量抽检：执行 evaluation 脚本并登记结果。\n\n【建议动作】\n- 导入《CK-6150 点检表/保养计划》并抽检周期与责任人字段。\n- 补充《主轴检修验收标准》。\n- 确认主版本并标记其余为 stale，或在版本字段中区分来源。\n- 对图片资产启用 OCR 或人工补录趋势数据表。\n- 执行 evaluation 脚本并登记结果。\n\n【不确定项】\n- 当前只列出了 P0-P2 等级的知识缺口，请详细审查。",
+    "answer_len": 611,
+    "tool_calls": [
+      "search_memory",
+      "audit_knowledge_coverage",
+      "audit_knowledge_coverage"
+    ],
+    "frames": 444,
+    "ok": true
+  },
+  {
+    "qid": "q8",
+    "query": "金属材料手册里有没有淬火工艺？（知识库外问题）",
+    "conversation_id": 75,
+    "elapsed_s": 18.0,
+    "answer": "<code>\nresult = search_manual_evidence(query=\"淬火工艺\", top_k=5)\nprint(result)\n</code>",
+    "answer_len": 83,
+    "tool_calls": [
+      "search_memory",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence",
+      "search_manual_evidence"
+    ],
+    "frames": 380,
+    "ok": true
+  }
+]

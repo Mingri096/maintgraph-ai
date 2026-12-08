@@ -1,0 +1,13 @@
+{
+ "get_equipment_profile": 69,
+ "search_manual_evidence": 70,
+ "search_repair_cases": 71,
+ "query_equipment_graph": 72,
+ "create_work_order_draft": 73,
+ "submit_repair_feedback": 74,
+ "propose_knowledge_update": 75,
+ "local_test_tool_name": 76,
+ "run_diagnosis": 77,
+ "list_work_orders": 78,
+ "audit_knowledge_coverage": 79
+}

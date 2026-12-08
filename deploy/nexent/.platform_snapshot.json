@@ -1,0 +1,316 @@
+{
+  "models": [
+    {
+      "model_id": 1,
+      "model_name": "qwen2.5:7b-instruct",
+      "display_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "model_type": "llm",
+      "base_url": "http://host.docker.internal:11434/v1",
+      "context_window_tokens": 32768,
+      "max_output_tokens": 4096,
+      "temperature": null,
+      "top_p": null
+    }
+  ],
+  "mcp": {
+    "remote_mcp_server_list": [
+      {
+        "remote_mcp_server_name": "maintgraph-ai",
+        "remote_mcp_server": "http://host.docker.internal:8765/sse",
+        "status": true,
+        "permission": "EDIT",
+        "mcp_id": 1,
+        "container_id": null,
+        "description": "机维智链知识库 MCP（设备档案/手册证据/案例/图谱/工单/反馈）",
+        "enabled": true,
+        "source": "local",
+        "update_time": "2026-12-08T13:23:07.159201Z",
+        "create_time": "2026-12-08T09:09:25.733665Z",
+        "tags": [
+          "maintgraph"
+        ],
+        "container_port": null,
+        "registry_json": {
+          "_toolNames": [
+            "get_equipment_profile",
+            "search_manual_evidence",
+            "search_repair_cases",
+            "query_equipment_graph",
+            "create_work_order_draft",
+            "submit_repair_feedback",
+            "propose_knowledge_update"
+          ]
+        },
+        "config_json": null,
+        "market_id": null,
+        "is_listed_in_repository": false,
+        "container_status": null,
+        "group_ids": null,
+        "ingroup_permission": "READ_ONLY",
+        "shared_fields": null,
+        "ssl_verify": true,
+        "authorization_token": null,
+        "custom_headers": null
+      }
+    ],
+    "enable_upload_image": false,
+    "status": "success"
+  },
+  "agents": [
+    {
+      "agent_id": 8,
+      "name": "maintgraph_orchestrator",
+      "display_name": "总控编排器",
+      "description": "维修知识助手总控。识别用户意图并路由给子 Agent；对简单只读问答自己完成；写操作只产生草稿/待审提案，并在回答里说明影响。",
+      "icon_url": null,
+      "author": "maintgraph",
+      "created_by": "15891855-662f-453f-9d30-e2c45eafd56e",
+      "create_time": "2026-12-08T10:07:55.611644Z",
+      "tags": [],
+      "model_ids": [
+        1
+      ],
+      "model_names": [
+        "Qwen2.5-7B Instruct (Ollama Local)"
+      ],
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "is_available": true,
+      "unavailable_reasons": [],
+      "is_new": true,
+      "is_main_agent": true,
+      "group_ids": [],
+      "permission": "EDIT",
+      "is_published": true,
+      "current_version_no": 13,
+      "is_a2a_server": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "model_params_override": null,
+      "enable_memory": true,
+      "enable_protocol_repair_retry": false
+    },
+    {
+      "agent_id": 7,
+      "name": "knowledge_curator",
+      "display_name": "知识治理 Agent",
+      "description": "维修反馈沉淀、知识变更提案、知识库质量审计（缺口/引用率/过期），保证“只提议、不发布”。",
+      "icon_url": null,
+      "author": "maintgraph",
+      "created_by": "15891855-662f-453f-9d30-e2c45eafd56e",
+      "create_time": "2026-12-08T10:07:55.465284Z",
+      "tags": [],
+      "model_ids": [
+        1
+      ],
+      "model_names": [
+        "Qwen2.5-7B Instruct (Ollama Local)"
+      ],
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "is_available": true,
+      "unavailable_reasons": [],
+      "is_new": true,
+      "is_main_agent": false,
+      "group_ids": [],
+      "permission": "EDIT",
+      "is_published": true,
+      "current_version_no": 13,
+      "is_a2a_server": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "model_params_override": null,
+      "enable_memory": true,
+      "enable_protocol_repair_retry": false
+    },
+    {
+      "agent_id": 6,
+      "name": "maintenance_planner",
+      "display_name": "维修计划 Agent",
+      "description": "把诊断结论转成可执行工单草稿：任务步骤、备件、工具、工时、验收标准、安全交底；所有写入只创建 draft，需人工审批。",
+      "icon_url": null,
+      "author": "maintgraph",
+      "created_by": "15891855-662f-453f-9d30-e2c45eafd56e",
+      "create_time": "2026-12-08T10:07:55.335112Z",
+      "tags": [],
+      "model_ids": [
+        1
+      ],
+      "model_names": [
+        "Qwen2.5-7B Instruct (Ollama Local)"
+      ],
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "is_available": true,
+      "unavailable_reasons": [],
+      "is_new": true,
+      "is_main_agent": false,
+      "group_ids": [],
+      "permission": "EDIT",
+      "is_published": true,
+      "current_version_no": 13,
+      "is_a2a_server": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "model_params_override": null,
+      "enable_memory": true,
+      "enable_protocol_repair_retry": false
+    },
+    {
+      "agent_id": 5,
+      "name": "diagnosis_agent",
+      "display_name": "故障诊断 Agent",
+      "description": "输入现象/报警/测量值与运行上下文，输出按可能性排序的候选原因、验证步骤与风险提示；每条原因都必须绑定证据或明确的测量判据。",
+      "icon_url": null,
+      "author": "maintgraph",
+      "created_by": "15891855-662f-453f-9d30-e2c45eafd56e",
+      "create_time": "2026-12-08T10:07:55.142330Z",
+      "tags": [],
+      "model_ids": [
+        1
+      ],
+      "model_names": [
+        "Qwen2.5-7B Instruct (Ollama Local)"
+      ],
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "is_available": true,
+      "unavailable_reasons": [],
+      "is_new": true,
+      "is_main_agent": false,
+      "group_ids": [],
+      "permission": "EDIT",
+      "is_published": true,
+      "current_version_no": 13,
+      "is_a2a_server": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "model_params_override": null,
+      "enable_memory": true,
+      "enable_protocol_repair_retry": false
+    },
+    {
+      "agent_id": 4,
+      "name": "knowledge_agent",
+      "display_name": "知识检索 Agent",
+      "description": "设备档案、手册证据、维修案例、知识图谱的只读问答专家；为其他 Agent 提供带定位的证据包。",
+      "icon_url": null,
+      "author": "maintgraph",
+      "created_by": "15891855-662f-453f-9d30-e2c45eafd56e",
+      "create_time": "2026-12-08T10:07:54.926172Z",
+      "tags": [],
+      "model_ids": [
+        1
+      ],
+      "model_names": [
+        "Qwen2.5-7B Instruct (Ollama Local)"
+      ],
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "is_available": true,
+      "unavailable_reasons": [],
+      "is_new": true,
+      "is_main_agent": false,
+      "group_ids": [],
+      "permission": "EDIT",
+      "is_published": true,
+      "current_version_no": 14,
+      "is_a2a_server": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "model_params_override": null,
+      "enable_memory": true,
+      "enable_protocol_repair_retry": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": 11,
+      "name": "repair-feedback-curation",
+      "description": "维修反馈结构化沉淀：一致性核查、证据绑定、生成待审知识变更（不直接发布）。"
+    },
+    {
+      "skill_id": 10,
+      "name": "maintenance-plan-draft",
+      "description": "由诊断结论生成维修工单草稿：步骤、备件、工具、工时、验收标准与安全交底；写入仅 draft，需人工审批。"
+    },
+    {
+      "skill_id": 9,
+      "name": "knowledge-quality-audit",
+      "description": "知识库质量巡检：覆盖度、检索命中与定位、过期与冲突、缺口优先级报告（只读）。"
+    },
+    {
+      "skill_id": 8,
+      "name": "equipment-fault-triage",
+      "description": "故障分诊：把现象/报警/测量值收敛为按可能性排序的候选原因、验证步骤与停机判据，全过程证据绑定。"
+    },
+    {
+      "skill_id": 7,
+      "name": "asset-ingestion",
+      "description": "多模态设备资料入库、切片定位与检索验收（PDF/DOCX/XLSX/CSV/PNG）；确保每条回答能回溯到文档页码、小节或表格行。"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "tool_id": 69,
+      "name": "get_equipment_profile",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 70,
+      "name": "search_manual_evidence",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 71,
+      "name": "search_repair_cases",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 72,
+      "name": "query_equipment_graph",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 73,
+      "name": "create_work_order_draft",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 74,
+      "name": "submit_repair_feedback",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 75,
+      "name": "propose_knowledge_update",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 76,
+      "name": "local_test_tool_name",
+      "source": "mcp",
+      "usage": "outer-apis"
+    },
+    {
+      "tool_id": 77,
+      "name": "run_diagnosis",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 78,
+      "name": "list_work_orders",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    },
+    {
+      "tool_id": 79,
+      "name": "audit_knowledge_coverage",
+      "source": "mcp",
+      "usage": "maintgraph-ai"
+    }
+  ]
+}

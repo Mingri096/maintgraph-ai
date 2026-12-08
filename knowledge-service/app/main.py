@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from . import config, db
 from .config import UPLOAD_DIR
 from .services import evaluation, workorders
+from .services.coverage import build_coverage
 from .services.diagnosis import run_diagnosis
 from .services.graph import query_equipment_graph
 from .services.ingest import ingest_file, ingest_paths, now
@@ -398,6 +399,12 @@ def graph_view(equipment_id: str, request: Request, max_hops: int = Query(2, ge=
         return envelope(request, query_equipment_graph(equipment_id, max_hops))
     except Exception as exc:
         raise HTTPException(400, str(exc))
+
+
+# ---------------- 知识覆盖度 ----------------
+@app.get("/api/v1/knowledge/coverage")
+def knowledge_coverage(request: Request, equipment_id: str | None = Query(None)):
+    return envelope(request, build_coverage(equipment_id))
 
 
 # ---------------- 诊断 ----------------
