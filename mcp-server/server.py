@@ -30,12 +30,29 @@ import urllib.parse
 import urllib.request
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 API = os.environ.get("MAINTGRAPH_API", "http://127.0.0.1:8000").rstrip("/")
+
+# SSE 经公网隧道暴露时，Host 头不是 localhost：优先整体关闭 DNS rebinding 校验
+# （隧道域名会变化，白名单跟不上），否则按白名单放行。默认仍只允许本机。
+_allowed_hosts = [
+    h.strip() for h in os.environ.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()
+]
+if os.environ.get("MCP_DISABLE_DNS_REBINDING", "") in {"1", "true", "yes"}:
+    _transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+elif _allowed_hosts:
+    _transport_security = TransportSecuritySettings(
+        allowed_hosts=_allowed_hosts, allowed_origins=_allowed_hosts
+    )
+else:
+    _transport_security = TransportSecuritySettings()
+
 mcp = FastMCP(
     "maintgraph-ai",
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("MCP_PORT", "8765")),
+    transport_security=_transport_security,
 )
 
 
