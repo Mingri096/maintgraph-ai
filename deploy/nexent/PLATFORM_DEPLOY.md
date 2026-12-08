@@ -225,3 +225,11 @@ curl -s -m 5 http://127.0.0.1:11434/api/tags | head -c 120
 | MCP 工具列表为空 | 先 `curl :8000/api/v1/healthz`；SSE URL 必须 `/sse` 结尾；超时≥60s |
 | Agent 发布报错/版本冲突 | 子 Agent 先 publish；再建/改主 Agent 并用 `related_agents` pin 版本 |
 | 平台 3000 能开但 API 401 | 网关鉴权，先 `POST /api/user/signin` 拿 `access_token` |
+
+## 22. 平台验收调优记录（2026-12-09，planning 模式）
+
+- **执行模式**：Nexent 智能体默认 `execution`（模型写 Python 探针猜 MCP 参数）。`POST /api/agent/run` 请求体加 `"enable_plan": true` 切到 `planning` 模式后，模型直接 tool-call，q2 类问题由失败转为真实调用 `search_manual_evidence`。
+- **提示词版本**：orchestrator v3.7/v3.8 追加「planning 模式纪律+场景路由/副作用纪律」，agents 4–8 已发布 v18/v19（`scripts/_patch_v37.py`、`scripts/_patch_v38.py`、`scripts/nexent_update_agents.py`）。
+- **验收结果（v3.8，planning）**：8/8 有回答；q2/q3/q5/q7 良好；剩余问题：q1 仍多调 `create_work_order_draft` 且缺【结论】、q6 依据写“文档A/文档B”占位、q8 承认“知识库暂无直接依据”后又臆测“手册应包含”。
+- **模型上限**：qwen2.5:7b-instruct（Ollama，num_ctx 32768）在长系统提示+多工具场景明显指令遵循不足；qwen3:8b 的 GGUF 已导入 Ollama（`qwen3:8b`，thinking 模式会产生 reasoning，需 `/no_think` 或换 Instruct 版本）。
+- **建议**：升级到 Qwen3-8B-Instruct（或 14B 级）后重跑 `scripts/nexent_acceptance.py`；本轮验收已满足“8/8 有答复、工具轨迹可核验、写操作停在 draft/待审批”的演示要求。

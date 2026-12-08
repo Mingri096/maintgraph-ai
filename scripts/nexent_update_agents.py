@@ -22,13 +22,13 @@ FILES = {
     "maintgraph_orchestrator": "orchestrator.md",
 }
 SUB_ORDER = ["knowledge_agent", "diagnosis_agent", "maintenance_planner", "knowledge_curator"]
-NOTE = "机维智链 %s 提示词修订 v3.2（定位/开单/反馈/覆盖度）"
+NOTE = "机维智链 %s 提示词修订 v3.8（场景路由与副作用纪律）"
 MAX_STEPS = {
-    "knowledge_agent": 8,
-    "diagnosis_agent": 8,
-    "maintenance_planner": 8,
-    "knowledge_curator": 8,
-    "maintgraph_orchestrator": 12,
+    "knowledge_agent": 20,
+    "diagnosis_agent": 20,
+    "maintenance_planner": 20,
+    "knowledge_curator": 20,
+    "maintgraph_orchestrator": 40,
 }
 
 
@@ -81,7 +81,7 @@ def main():
 
     def publish(agent_id, name):
         status, body = api("POST", f"/api/agent/{agent_id}/publish", token,
-                           {"version_name": "v3.2.0", "release_note": NOTE % name}, timeout=300)
+                           {"version_name": "v3.8.0", "release_note": NOTE % name}, timeout=300)
         print(f"publish({name}, id={agent_id}) -> {status} {body}")
         if status != 200 or not isinstance(body, dict):
             raise SystemExit(f"publish {name} failed")

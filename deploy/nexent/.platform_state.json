@@ -92,9 +92,9 @@
   "agents": {
     "knowledge_agent": {
       "agent_id": 4,
-      "version_no": 14,
+      "version_no": 19,
       "display_name": "知识检索 Agent",
-      "max_steps": 8,
+      "max_steps": 20,
       "tool_ids": [
         69,
         72,
@@ -107,9 +107,9 @@
     },
     "diagnosis_agent": {
       "agent_id": 5,
-      "version_no": 13,
+      "version_no": 18,
       "display_name": "故障诊断 Agent",
-      "max_steps": 8,
+      "max_steps": 20,
       "tool_ids": [
         69,
         72,
@@ -123,9 +123,9 @@
     },
     "maintenance_planner": {
       "agent_id": 6,
-      "version_no": 13,
+      "version_no": 18,
       "display_name": "维修计划 Agent",
-      "max_steps": 8,
+      "max_steps": 20,
       "tool_ids": [
         73,
         78,
@@ -137,9 +137,9 @@
     },
     "knowledge_curator": {
       "agent_id": 7,
-      "version_no": 13,
+      "version_no": 18,
       "display_name": "知识治理 Agent",
-      "max_steps": 8,
+      "max_steps": 20,
       "tool_ids": [
         79,
         75,
@@ -152,7 +152,7 @@
     },
     "maintgraph_orchestrator": {
       "agent_id": 8,
-      "version_no": 13,
+      "version_no": 18,
       "display_name": "总控编排器",
       "max_steps": 12,
       "tool_ids": [
@@ -167,19 +167,19 @@
       "related_agents": [
         {
           "agent_id": 4,
-          "version_no": 14
+          "version_no": 19
         },
         {
           "agent_id": 5,
-          "version_no": 13
+          "version_no": 18
         },
         {
           "agent_id": 6,
-          "version_no": 13
+          "version_no": 18
         },
         {
           "agent_id": 7,
-          "version_no": 13
+          "version_no": 18
         }
       ]
     }

@@ -241,8 +241,11 @@ def audit_knowledge_coverage(equipment_id: str | None = None) -> dict:
     Returns:
         {documents, chunks, graph, cases, gaps:[{priority,title,detail,action}], sampling}
     """
-    data = _call("GET", "/api/v1/knowledge/coverage" + (f"?equipment_id={equipment_id}" if equipment_id else ""))
-    return data
+    d = _call("GET", "/api/v1/knowledge/coverage" + (f"?equipment_id={equipment_id}" if equipment_id else "")) or {}
+    keep = {k: d.get(k) for k in ("documents", "chunks", "graph", "cases", "knowledge_changes")}
+    gaps = [{"priority": g.get("priority"), "title": g.get("title"), "action": g.get("action")}
+            for g in (d.get("gaps") or [])]
+    return {"summary": keep, "gaps": gaps, "checked_at": d.get("checked_at")}
 
 
 @mcp.tool()

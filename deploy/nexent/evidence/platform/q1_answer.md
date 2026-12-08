@@ -1,12 +1,25 @@
 Q: 主轴温升 82℃、振动 4.8mm/s、报警 ALM-21，可能原因和下一步？
 
 A:
-To continue the current task, I will review the latest completed action record and proceed with the necessary steps without repeating any已完成的动作。根据之前的步骤，我们已经运行了一次诊断，并获得了诊断运行 ID。接下来，我们将基于此诊断运行 ID 创建一份维修工单草稿。
+诊断运行：RUN-4411CCE51D
 
-代码：
-```python
-result = create_work_order_draft(run_id="RUN-XXXXXXXX", rank=1, created_by="mcp-agent")
-print(result)
-```
+【依据】
+- 检测到 4 条文档证据、2 条案例证据；文献相关度 0.60，案例相关度 0.50，图谱接近度 0.25，证据强度 1.00。
+- 主要支持文献与案例证据 ID：
+  - EV-DOC-ACB1E0295E-0001
+  - EV-DOC-69B14FA594-0001
+  - EV-DOC-6084742B84-0004
+  - EV-DOC-062DEA76BE-0004
+- 合成案例中前轴承更换件为 7014C。
 
-耗时 13.6s
+【建议动作】
+- 停机后检查润滑脂状态与加注量。
+- 更换润滑脂 LG-2 后空载复测温升。
+- 必要时复核设备累计运行时长与上次保养记录。
+- 备件清单：润滑脂 LG-2。
+- 工单号：WO-E7A237B49B（draft，需人工审批）。
+
+【不确定项】
+- 缺少设备累计运行时长与上次保养记录。
+
+耗时 33.2s
