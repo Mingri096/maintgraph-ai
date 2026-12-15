@@ -7,6 +7,8 @@
 
 ⚠️ **诚实声明**：本仓库全部数据为合成/演示数据（文件名、案例 ID 均带 `SYN` 标记）。指标只在合成集上测量，**不代表真实设备准确率**。系统不控制设备，诊断结果仅供持证人员参考，不替代规程。
 
+📦 **初赛提交版本**：`submission-20261215`（2026-12-15）。配套材料包见 [`docs/submission/`](docs/submission/README.md)（智能体配置、知识库/MCP、数据说明、评测记录、自查表、一页纸）；根目录 `LICENSE`（MIT），仓库已设为 Public。
+
 ---
 
 ## 1. 一键启动（Windows）
@@ -186,5 +188,5 @@ Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 �
 
 - 材料索引：`docs/submission/README.md`（智能体配置说明 + 导出 JSON、知识库与 MCP 说明、数据说明、评测记录、自查表、一页纸、作品信息收集表草稿）
 - 设计说明书实施验证修订版：`docs/submission/机维智链_项目研发设计说明书_V1.2.docx`（新增附录 F：实施现状与验收记录）
-- 开源许可：根目录 `LICENSE`（MIT）。**提交前请将 GitHub/GitCode 仓库设为 Public**（当前 GitHub 匿名 API 返回 404）
+- 开源许可：根目录 `LICENSE`（MIT）。GitHub 仓库已设为 **Public**（<https://github.com/Mingri096/maintgraph-ai>，2026-12-15 匿名访问验证 200）；AtomGit/GitCode 为同步镜像
 - 数据合规：全部为合成演示数据（见 `docs/submission/03_数据说明.md`），真实设备资料需授权

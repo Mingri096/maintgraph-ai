@@ -19,7 +19,7 @@
 | 13 | 一键本地启动与端到端自测 | ✅ | `start.bat`、`deploy/scripts/dev_servers.py`、`scripts/e2e_local.py` | `.venv/Scripts/python.exe -X utf8 scripts/e2e_local.py` → 两套冒烟 rc=0 |
 | 14 | 外部知识导出（JSONL + manifest） | ✅ | `knowledge-service/scripts/export_kb.py` | `exports/knowledge_base.jsonl`（42 行）+ `manifest.json`（6 文档，kv-0.1.0） |
 | 15 | 登录/RBAC、Spring Boot 业务后端、Neo4j、真实设备资料 | ⛔/🟡 | 设计说明书写明为后续阶段 | README §7/§8 如实列出；本仓库不伪造 |
-| 16 | 初赛交付材料包 | 🟡 | `docs/submission/`（README 索引 + 智能体配置说明/JSON + 知识库与 MCP + 数据说明 + 评测记录 + 自查表 + 一页纸 + 作品信息表草稿）；根目录 `LICENSE`；设计说明书 V1.2 | 待补：平台截图/录屏、官方《作品信息收集表》模板、GitHub/GitCode 仓库改 Public |
+| 16 | 初赛交付材料包 | 🟡 | `docs/submission/`（README 索引 + 智能体配置说明/JSON + 知识库与 MCP + 数据说明 + 评测记录 + 自查表 + 一页纸 + 作品信息表草稿）；根目录 `LICENSE`（MIT）；设计说明书 V1.2；GitHub 仓库已 **Public**（2026-12-15） | 待补：平台截图/录屏、官方《作品信息收集表》模板 |
 
 ## 本机已执行的验收命令
 

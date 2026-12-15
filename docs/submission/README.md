@@ -20,6 +20,6 @@
 
 1. **平台运行截图/录屏**：Nexent 控制台（Agent/Skill/MCP/模型配置页）、知识库页面、一次完整对话（含工具调用与最终答案）。本机当前 Docker/Ollama 未启动，截图需启动后补拍（启动步骤见 `deploy/nexent/POST_REBOOT.md`）。
 2. **官方模板类材料**：《作品信息收集表》《自查表》如赛事提供固定模板，需按模板誊写（本目录给的是同字段草稿）。
-3. **仓库开源合规**：GitHub 仓库当前为 private（缺 LICENSE 已补：根目录 `LICENSE`，MIT）；仓库可见性需在 GitHub/GitCode 设置页人工切换为 Public。
+3. **仓库开源合规**：GitHub 仓库已设为 **Public**（2026-12-15 匿名 API 200 验证）；根目录 `LICENSE`（MIT）；AtomGit/GitCode 镜像建议人工确认可见性。
 
-**提交前 10 分钟核对清单**：LICENSE 已入仓库 → 仓库 Public → README 能打开 → 设计说明书 V1.2 已放入材料包 → 截图已补 → 官方模板已套用。
+**提交前 10 分钟核对清单**：LICENSE 已入仓库 → GitHub 仓库 Public → README 能打开 → 设计说明书 V1.2 已放入材料包 → 截图已补 → 官方模板已套用。
