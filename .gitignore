@@ -41,3 +41,8 @@ data/.tmp/
 
 # 内部检查/临时提取
 _inspect/
+
+# 临时编辑备份（*.winuxtmp.*.bak、*.bak_v35、编辑器 ~ 备份）
+*.winuxtmp.*.bak
+*.bak_v35
+*~

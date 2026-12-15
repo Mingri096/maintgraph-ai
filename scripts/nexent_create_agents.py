@@ -7,6 +7,7 @@ state file has no recorded version for that agent.
 Run:  .venv/Scripts/python.exe -X utf8 scripts/nexent_create_agents.py
 """
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -18,8 +19,11 @@ ASSETS = ROOT / "deploy" / "nexent"
 STATE = ASSETS / ".platform_state.json"
 
 GW = "http://127.0.0.1:5013"
-EMAIL = "suadmin@nexent.com"
-PASSWORD = "Nexent@123"
+EMAIL = os.environ.get("NEXENT_EMAIL", "suadmin@nexent.com")
+PASSWORD = os.environ.get("NEXENT_PASSWORD", "")
+
+if not PASSWORD:
+    sys.exit("请先设置环境变量 NEXENT_PASSWORD（本机 Nexent 演示账号口令，不写入仓库）")
 
 MODEL_NAME = "qwen2.5:7b-instruct"
 MODEL_DISPLAY = "Qwen2.5-7B Instruct (Ollama Local)"

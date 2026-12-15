@@ -95,7 +95,7 @@ Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{Comman
 
 | 项 | 值 | 备注 |
 | --- | --- | --- |
-| Nexent 超管 | `suadmin@nexent.com` / `Nexent@123` | 平台默认，本机私有；对外前必改 |
+| Nexent 超管 | `suadmin@nexent.com` / `<本地演示口令，未入仓>` | 平台默认，本机私有；对外前必改 |
 | 平台 API | `POST /api/user/signin` → JWT | 所有 `/api/*` 带 `Authorization: Bearer <token>` |
 | Ollama | `api_key` 任意（平台填 `ollama`） | 本机无鉴权 |
 | 代码仓库 | GitHub `Mingri096/maintgraph-ai`、AtomGit `Ming_Ri_L/maintgraph-ai` | 本地 `main` 已推送 HEAD `9dae9b8` |

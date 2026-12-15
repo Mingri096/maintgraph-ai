@@ -96,7 +96,7 @@
 - 关键动作与坑（详见 `01_project/maintgraph-ai/deploy/nexent/PLATFORM_DEPLOY.md`）：
   - `nexent-data-process:v2.9.1` 在 mainland 源不存在 → 拉 `v2.9.0` 后 `docker tag` 成 v2.9.1；
   - Git-Bash/MSYS 会把 `--workdir /opt/backend` 重写成 `<winuxcmd>/opt/...` → `deploy.sh` 改 3 处 `=` 形式（备份 `deploy.sh.bak_msys`）；
-  - 登录：Web `http://localhost:3000`，默认超管 `suadmin@nexent.com / Nexent@123`；网关 `http://127.0.0.1:5013`（`POST /api/user/signin` 拿 JWT）。
+  - 登录：Web `http://localhost:3000`，默认超管 `suadmin@nexent.com`（口令为本地部署默认值，未入仓）；网关 `http://127.0.0.1:5013`（`POST /api/user/signin` 拿 JWT）。
 - 端口映射：web 3000 / gateway 5013 / config 5010 / runtime 5014 / ops 5016 / mcp 5011+5015 / data-process 5012+5555 / ES 9210+9310 / PG 5434 / Redis 6379 / MinIO 9010+9011。
 
 ### 3.5 平台资产接入（Phase C）
@@ -160,7 +160,7 @@
 
 ### 4.3 账号
 
-- Nexent：`suadmin@nexent.com` / `Nexent@123`（默认，**生产必改**；本机私有部署，交接包内不要外传）
+- Nexent：`suadmin@nexent.com`（口令为本地部署默认值，未入仓；**生产必改**）
 - 平台 API：JWT（`POST /api/user/signin` → `data.session.access_token`）
 - Ollama：无鉴权，`api_key` 任意（平台里填 `ollama`）
 - 本机 Windows 账户 `mingr` 属管理员组但受 UAC 过滤；装 Docker/WSL 等需管理员授权（当时由用户输入管理员密码完成，密码不在交接包内）。
@@ -208,7 +208,7 @@
 □ 3. 起本地栈：cd 01_project/maintgraph-ai && start.bat（或 .venv\Scripts\python.exe -X utf8 deploy\scripts\dev_servers.py start）
 □ 4. 复跑本机验收：.venv\Scripts\python.exe -X utf8 scripts\acceptance_local.py   # 期望 8/8
 □ 5. 复跑端到端：.venv\Scripts\python.exe -X utf8 scripts\e2e_local.py            # 期望 API 11 项 + MCP 10 工具 PASS
-□ 6. 登录平台 http://localhost:3000（suadmin@nexent.com / Nexent@123）确认 5 Agent、5 Skill、MCP 10 工具在位
+□ 6. 登录平台 http://localhost:3000（suadmin@nexent.com，口令本地设置）确认 5 Agent、5 Skill、MCP 10 工具在位
 □ 7. 重跑平台验收：.venv\Scripts\python.exe scripts\nexent_acceptance.py
 □ 8. 按 §5 P0 做模型/提示词调优 → 重跑 → 浏览器截图存档
 □ 9. 更新文档 → git commit → push（origin / atomgit 两个远端）
@@ -305,7 +305,7 @@ handover_20261208/
 1. **全部数据为合成/演示数据**（文件名、案例 ID 带 SYN），指标只在合成集上测量，不代表真实设备准确率；系统不控制设备、不替代规程。
 2. 本机为 **8GB 显存消费级显卡**，只能跑 7B/8B 4bit；平台内问答质量受此限制，换更大模型（云端或 24GB+ 显卡）会明显改善。
 3. Nexent 官方**已无公有 SaaS**（`nexent.ai` 已跳转到其他站点），本项目采用**本机私有部署**；交接机需要 Docker Desktop + WSL2。
-4. 平台默认账号 `Nexent@123` 仅限本机演示；对外演示前必须改密/换账号。
+4. 平台默认口令仅限本机演示；对外演示前必须改密/换账号。
 5. C 盘空间仅剩 ~9.5GB，重建平台镜像/再下模型前先清理。
 6. 交接包不包含：Docker 镜像（约 20GB，需重新 pull）、Ollama 模型 blob（约 9GB，可用 gguf 重建）、`.venv`/`node_modules`（可重装）。
 

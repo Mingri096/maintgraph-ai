@@ -9,7 +9,7 @@
 | --- | --- |
 | 平台 Web | <http://localhost:3000> |
 | 平台网关 API | <http://127.0.0.1:5013>（所有 `/api/*` 走它） |
-| 超级管理员 | `suadmin@nexent.com` / `Nexent@123`（Nexent 默认；生产环境务必改） |
+| 超级管理员 | `suadmin@nexent.com` / `<本地演示口令，部署时设置，未入仓>`（Nexent 默认；生产环境务必改） |
 | 应用版本 | v2.9.1（镜像源 mainland / ccr.ccs.tencentyun.com） |
 | 本地大模型 | Ollama `qwen2.5:7b-instruct`（Qwen2.5-7B-Instruct Q4_K_M，CUDA，`family=qwen2`，`capabilities:["tools","completion"]`） |
 | 模型平台记录 | `model_id=1`，`model_factory=OpenAI-API-Compatible`，`base_url=http://host.docker.internal:11434/v1`，`api_key=ollama`，`max_tokens=4096` |
@@ -106,7 +106,7 @@ Nexent 容器清单（`docker ps` 实测的镜像）：
 
 ### 2.3 平台账号
 
-- 默认超级管理员 `suadmin@nexent.com / Nexent@123`（部署日志里会打印；生产请立即改）。
+- 默认超级管理员 `suadmin@nexent.com`，口令为 Nexent 部署时的默认值（部署日志里会打印；本仓库不保存口令，生产请立即改）。
 - 登录 API：`POST /api/user/signin`，body `{"email":..., "password":...}`，返回 `data.session.access_token`（JWT，后续 `Authorization: Bearer <token>`）。
 
 ## 3. 本地大模型接入（无 API Key 方案）
@@ -210,7 +210,7 @@ curl -s -m 5 http://127.0.0.1:11434/api/tags | head -c 120
 ## 6. 验收与证据
 
 - 验收用例：`deploy/nexent/acceptance.md`（8 条）。
-- 平台内验收（走 Nexent Agent/网关真实链路）：`scripts/nexent_acceptance.py` —— 每条问题新建会话 → `POST /api/agent/run`（SSE）→ 归档 `deploy/nexent/evidence/platform/acceptance_platform.{json,md}` 与逐题 `qN_frames.json`/`qN_answer.md`。
+- 平台内验收（走 Nexent Agent/网关真实链路）：`scripts/nexent_acceptance.py` —— 每条问题新建会话 → `POST /api/agent/run`（SSE）→ 归档 `deploy/nexent/evidence/platform/acceptance_platform.{json,md}` 与逐题 `qN_frames.json`/`qN_answer.md`。（运行前需设置环境变量 `NEXENT_EMAIL`、`NEXENT_PASSWORD`，仓内不保存口令）
 - 本地知识库验收（不依赖 Nexent）：`scripts/acceptance_local.py`，8/8 通过，证据在 `deploy/nexent/evidence/local/`。
 
 ## 7. 常见问题速查

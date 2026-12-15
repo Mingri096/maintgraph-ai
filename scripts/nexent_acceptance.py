@@ -8,6 +8,7 @@ Outputs: deploy/nexent/evidence/platform/acceptance_platform.{json,md}
 Raw frames for every question are saved under the same directory.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -21,9 +22,12 @@ STATE = ASSETS / ".platform_state.json"
 OUT = ASSETS / "evidence" / "platform"
 
 GW = "http://127.0.0.1:5013"
-EMAIL = "suadmin@nexent.com"
-PASSWORD = "Nexent@123"
+EMAIL = os.environ.get("NEXENT_EMAIL", "suadmin@nexent.com")
+PASSWORD = os.environ.get("NEXENT_PASSWORD", "")
 ORCHESTRATOR = "maintgraph_orchestrator"
+
+if not PASSWORD:
+    sys.exit("请先设置环境变量 NEXENT_PASSWORD（本机 Nexent 演示账号口令，不写入仓库）")
 
 QUERIES = [
     ("q1", "主轴温升 82℃、振动 4.8mm/s、报警 ALM-21，可能原因和下一步？"),
