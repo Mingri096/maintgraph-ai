@@ -1,0 +1,425 @@
+{
+  "exported_at": "2026-12-15",
+  "export_tool": "scripts/_export_agent_config.py",
+  "platform": {
+    "nexent_version": "v2.9.1",
+    "web": "http://localhost:3000",
+    "gateway": "http://127.0.0.1:5013",
+    "super_admin": "suadmin@nexent.com（Nexent 默认账号，生产环境必须修改）",
+    "model": {
+      "model_id": 1,
+      "model_name": "Qwen2.5-7B Instruct (Ollama Local)",
+      "model_factory": "OpenAI-API-Compatible",
+      "base_url": "http://host.docker.internal:11434/v1",
+      "api_key": "ollama（本地占位）",
+      "context_window_tokens": 32768,
+      "max_input_tokens": 24576,
+      "max_output_tokens": 4096,
+      "default_output_reserve_tokens": 1024
+    },
+    "mcp": {
+      "mcp_id": 1,
+      "name": "maintgraph-ai",
+      "transport": "SSE",
+      "server_url": "http://host.docker.internal:8765/sse",
+      "source": "local",
+      "enabled": true,
+      "tool_count": 10
+    },
+    "run_mode": {
+      "chat_mode": "planning",
+      "enable_plan": true,
+      "note": "POST /api/agent/run 时必须带 enable_plan=true，否则默认 execution 模式下模型会写 Python 探针猜参数。"
+    }
+  },
+  "tool_id_map": {
+    "get_equipment_profile": 69,
+    "search_manual_evidence": 70,
+    "search_repair_cases": 71,
+    "query_equipment_graph": 72,
+    "create_work_order_draft": 73,
+    "submit_repair_feedback": 74,
+    "propose_knowledge_update": 75,
+    "run_diagnosis": 77,
+    "list_work_orders": 78,
+    "audit_knowledge_coverage": 79
+  },
+  "tools": [
+    {
+      "tool_id": 69,
+      "tool_name": "get_equipment_profile",
+      "access": "只读",
+      "purpose": "查询设备档案（参数、部件、保养要点）"
+    },
+    {
+      "tool_id": 70,
+      "tool_name": "search_manual_evidence",
+      "access": "只读",
+      "purpose": "四通道融合检索手册/证据片段，返回 locator（页码/小节/行号）"
+    },
+    {
+      "tool_id": 71,
+      "tool_name": "search_repair_cases",
+      "access": "只读",
+      "purpose": "检索历史维修案例（全部为 synthetic 合成案例）"
+    },
+    {
+      "tool_id": 72,
+      "tool_name": "query_equipment_graph",
+      "access": "只读",
+      "purpose": "查询设备知识图谱 2 跳邻域（实体/关系）"
+    },
+    {
+      "tool_id": 73,
+      "tool_name": "create_work_order_draft",
+      "access": "受控写",
+      "purpose": "从诊断报告生成工单草稿（仅 draft，需人工审批）"
+    },
+    {
+      "tool_id": 74,
+      "tool_name": "submit_repair_feedback",
+      "access": "受控写",
+      "purpose": "提交维修反馈 → 待审知识变更（不直接改正式区）"
+    },
+    {
+      "tool_id": 75,
+      "tool_name": "propose_knowledge_update",
+      "access": "受控写",
+      "purpose": "提交知识更新提案 → pending 队列，人工审核后发布"
+    },
+    {
+      "tool_id": 77,
+      "tool_name": "run_diagnosis",
+      "access": "受控写",
+      "purpose": "运行一次故障诊断，生成 RUN-xxxxxxxx 供开单引用"
+    },
+    {
+      "tool_id": 78,
+      "tool_name": "list_work_orders",
+      "access": "只读",
+      "purpose": "列出全部工单（draft/approved），反馈场景先查再写"
+    },
+    {
+      "tool_id": 79,
+      "tool_name": "audit_knowledge_coverage",
+      "access": "只读",
+      "purpose": "知识库覆盖度审计：文档/分块/图谱/案例 + P0-P2 缺口"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": 4,
+      "name": "knowledge_agent",
+      "display_name": "知识检索 Agent",
+      "role": "设备档案、手册证据、维修案例、知识图谱的只读问答专家；为其他 Agent 提供带定位的证据包。",
+      "is_main_agent": false,
+      "model_ids": [
+        1
+      ],
+      "max_steps": 20,
+      "published_version_no": 19,
+      "release_version_name": "v3.8.0（planning 模式纪律 + 场景路由/副作用纪律）",
+      "skill_ids": [
+        7
+      ],
+      "skills": [
+        "asset-ingestion`（检索定位与多模态资料读取侧）"
+      ],
+      "enabled_tools": [
+        {
+          "tool_name": "get_equipment_profile",
+          "tool_id": 69,
+          "access": "只读",
+          "purpose": "查询设备档案（参数、部件、保养要点）"
+        },
+        {
+          "tool_name": "search_manual_evidence",
+          "tool_id": 70,
+          "access": "只读",
+          "purpose": "四通道融合检索手册/证据片段，返回 locator（页码/小节/行号）"
+        },
+        {
+          "tool_name": "search_repair_cases",
+          "tool_id": 71,
+          "access": "只读",
+          "purpose": "检索历史维修案例（全部为 synthetic 合成案例）"
+        },
+        {
+          "tool_name": "query_equipment_graph",
+          "tool_id": 72,
+          "access": "只读",
+          "purpose": "查询设备知识图谱 2 跳邻域（实体/关系）"
+        }
+      ],
+      "related_agents": []
+    },
+    {
+      "agent_id": 5,
+      "name": "diagnosis_agent",
+      "display_name": "故障诊断 Agent",
+      "role": "输入现象/报警/测量值与运行上下文，输出按可能性排序的候选原因、验证步骤与风险提示；每条原因都必须绑定证据或明确的测量判据。",
+      "is_main_agent": false,
+      "model_ids": [
+        1
+      ],
+      "max_steps": 20,
+      "published_version_no": 18,
+      "release_version_name": "v3.8.0（planning 模式纪律 + 场景路由/副作用纪律）",
+      "skill_ids": [
+        8
+      ],
+      "skills": [
+        "equipment-fault-triage"
+      ],
+      "enabled_tools": [
+        {
+          "tool_name": "get_equipment_profile",
+          "tool_id": 69,
+          "access": "只读",
+          "purpose": "查询设备档案（参数、部件、保养要点）"
+        },
+        {
+          "tool_name": "search_manual_evidence",
+          "tool_id": 70,
+          "access": "只读",
+          "purpose": "四通道融合检索手册/证据片段，返回 locator（页码/小节/行号）"
+        },
+        {
+          "tool_name": "search_repair_cases",
+          "tool_id": 71,
+          "access": "只读",
+          "purpose": "检索历史维修案例（全部为 synthetic 合成案例）"
+        },
+        {
+          "tool_name": "query_equipment_graph",
+          "tool_id": 72,
+          "access": "只读",
+          "purpose": "查询设备知识图谱 2 跳邻域（实体/关系）"
+        },
+        {
+          "tool_name": "run_diagnosis",
+          "tool_id": 77,
+          "access": "受控写",
+          "purpose": "运行一次故障诊断，生成 RUN-xxxxxxxx 供开单引用"
+        }
+      ],
+      "related_agents": []
+    },
+    {
+      "agent_id": 6,
+      "name": "maintenance_planner",
+      "display_name": "维修计划 Agent",
+      "role": "把诊断结论转成可执行工单草稿：任务步骤、备件、工具、工时、验收标准、安全交底；所有写入只创建 draft，需人工审批。",
+      "is_main_agent": false,
+      "model_ids": [
+        1
+      ],
+      "max_steps": 20,
+      "published_version_no": 18,
+      "release_version_name": "v3.8.0（planning 模式纪律 + 场景路由/副作用纪律）",
+      "skill_ids": [
+        10
+      ],
+      "skills": [
+        "maintenance-plan-draft"
+      ],
+      "enabled_tools": [
+        {
+          "tool_name": "run_diagnosis",
+          "tool_id": 77,
+          "access": "受控写",
+          "purpose": "运行一次故障诊断，生成 RUN-xxxxxxxx 供开单引用"
+        },
+        {
+          "tool_name": "create_work_order_draft",
+          "tool_id": 73,
+          "access": "受控写",
+          "purpose": "从诊断报告生成工单草稿（仅 draft，需人工审批）"
+        },
+        {
+          "tool_name": "list_work_orders",
+          "tool_id": 78,
+          "access": "只读",
+          "purpose": "列出全部工单（draft/approved），反馈场景先查再写"
+        }
+      ],
+      "related_agents": []
+    },
+    {
+      "agent_id": 7,
+      "name": "knowledge_curator",
+      "display_name": "知识治理 Agent",
+      "role": "维修反馈沉淀、知识变更提案、知识库质量审计（缺口/引用率/过期），保证“只提议、不发布”。",
+      "is_main_agent": false,
+      "model_ids": [
+        1
+      ],
+      "max_steps": 20,
+      "published_version_no": 18,
+      "release_version_name": "v3.8.0（planning 模式纪律 + 场景路由/副作用纪律）",
+      "skill_ids": [
+        9,
+        11
+      ],
+      "skills": [
+        "repair-feedback-curation",
+        "knowledge-quality-audit"
+      ],
+      "enabled_tools": [
+        {
+          "tool_name": "submit_repair_feedback",
+          "tool_id": 74,
+          "access": "受控写",
+          "purpose": "提交维修反馈 → 待审知识变更（不直接改正式区）"
+        },
+        {
+          "tool_name": "propose_knowledge_update",
+          "tool_id": 75,
+          "access": "受控写",
+          "purpose": "提交知识更新提案 → pending 队列，人工审核后发布"
+        },
+        {
+          "tool_name": "audit_knowledge_coverage",
+          "tool_id": 79,
+          "access": "只读",
+          "purpose": "知识库覆盖度审计：文档/分块/图谱/案例 + P0-P2 缺口"
+        }
+      ],
+      "related_agents": []
+    },
+    {
+      "agent_id": 8,
+      "name": "maintgraph_orchestrator",
+      "display_name": "总控编排器",
+      "role": "维修知识助手总控。识别用户意图并路由给子 Agent；对简单只读问答自己完成；写操作只产生草稿/待审提案，并在回答里说明影响。",
+      "is_main_agent": true,
+      "model_ids": [
+        1
+      ],
+      "max_steps": 12,
+      "published_version_no": 18,
+      "release_version_name": "v3.8.0（planning 模式纪律 + 场景路由/副作用纪律）",
+      "skill_ids": [],
+      "skills": [
+        "无（按意图委派）"
+      ],
+      "enabled_tools": [
+        {
+          "tool_name": "get_equipment_profile",
+          "tool_id": 69,
+          "access": "只读",
+          "purpose": "查询设备档案（参数、部件、保养要点）"
+        },
+        {
+          "tool_name": "search_manual_evidence",
+          "tool_id": 70,
+          "access": "只读",
+          "purpose": "四通道融合检索手册/证据片段，返回 locator（页码/小节/行号）"
+        },
+        {
+          "tool_name": "search_repair_cases",
+          "tool_id": 71,
+          "access": "只读",
+          "purpose": "检索历史维修案例（全部为 synthetic 合成案例）"
+        },
+        {
+          "tool_name": "query_equipment_graph",
+          "tool_id": 72,
+          "access": "只读",
+          "purpose": "查询设备知识图谱 2 跳邻域（实体/关系）"
+        },
+        {
+          "tool_name": "list_work_orders",
+          "tool_id": 78,
+          "access": "只读",
+          "purpose": "列出全部工单（draft/approved），反馈场景先查再写"
+        },
+        {
+          "tool_name": "audit_knowledge_coverage",
+          "tool_id": 79,
+          "access": "只读",
+          "purpose": "知识库覆盖度审计：文档/分块/图谱/案例 + P0-P2 缺口"
+        },
+        {
+          "tool_name": "run_diagnosis",
+          "tool_id": 77,
+          "access": "受控写",
+          "purpose": "运行一次故障诊断，生成 RUN-xxxxxxxx 供开单引用"
+        },
+        {
+          "tool_name": "create_work_order_draft",
+          "tool_id": 73,
+          "access": "受控写",
+          "purpose": "从诊断报告生成工单草稿（仅 draft，需人工审批）"
+        },
+        {
+          "tool_name": "submit_repair_feedback",
+          "tool_id": 74,
+          "access": "受控写",
+          "purpose": "提交维修反馈 → 待审知识变更（不直接改正式区）"
+        },
+        {
+          "tool_name": "propose_knowledge_update",
+          "tool_id": 75,
+          "access": "受控写",
+          "purpose": "提交知识更新提案 → pending 队列，人工审核后发布"
+        }
+      ],
+      "related_agents": [
+        {
+          "agent_id": 4,
+          "version_no": 19
+        },
+        {
+          "agent_id": 5,
+          "version_no": 18
+        },
+        {
+          "agent_id": 6,
+          "version_no": 18
+        },
+        {
+          "agent_id": 7,
+          "version_no": 18
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": 7,
+      "name": "asset-ingestion",
+      "title": "设备资料入库与检索定位",
+      "content_file": "deploy/nexent/skills/asset-ingestion/SKILL.md"
+    },
+    {
+      "skill_id": 8,
+      "name": "equipment-fault-triage",
+      "title": "故障分诊（CK-6150 演示基线）",
+      "content_file": "deploy/nexent/skills/equipment-fault-triage/SKILL.md"
+    },
+    {
+      "skill_id": 9,
+      "name": "knowledge-quality-audit",
+      "title": "知识库质量巡检",
+      "content_file": "deploy/nexent/skills/knowledge-quality-audit/SKILL.md"
+    },
+    {
+      "skill_id": 10,
+      "name": "maintenance-plan-draft",
+      "title": "维修工单草稿",
+      "content_file": "deploy/nexent/skills/maintenance-plan-draft/SKILL.md"
+    },
+    {
+      "skill_id": 11,
+      "name": "repair-feedback-curation",
+      "title": "维修反馈沉淀",
+      "content_file": "deploy/nexent/skills/repair-feedback-curation/SKILL.md"
+    }
+  ],
+  "notes": [
+    "tool_id 以本机 2026-12-09 平台实测为准：69-75 为首批 7 个工具，77-79 为验收调优阶段新增 3 个工具；76 为平台内置测试残留（local_test_tool_name），未绑定任何 Agent。",
+    "Agent 提示词正文以 deploy/nexent/agents/*.md 为唯一源文件，平台内固化文本由 scripts/nexent_update_agents.py 发布。",
+    ".platform_state.json 中 tool_ids 为最近一次发布会话记录，可能滞后于提示词白名单；以 agent md 白名单为准。"
+  ]
+}

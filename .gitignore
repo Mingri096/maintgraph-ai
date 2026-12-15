@@ -38,3 +38,6 @@ pip-unpack-*/
 tools/
 # 抓取/临时工作区
 data/.tmp/
+
+# 内部检查/临时提取
+_inspect/

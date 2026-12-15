@@ -167,7 +167,8 @@ Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 �
 - 尚无真实设备资料：手册与案例均为合成，现场可用性未验证。
 - 向量通道是字符 n-gram TF-IDF 占位，不是语义 embedding；中文同义改写召回有限。
 - PDF/Word/Excel/CSV 为文本型解析；扫描版 PDF、照片类图片尚未接 OCR（当前以 `needs_review` 标记转人工核验）。PDF 单栏文本型；复杂版式表格按行重组。
-- 暂未实现：Spring Boot/Java 业务后端、Neo4j、真实 Docker 部署验证、登录与 RBAC；Nexent 已在仓库提供注册包与验收脚本，但本机无 Nexent/Docker，现场编排待部署后验收。MCP 7 工具已实现并通过 SSE 冒烟。
+- 暂未实现：Spring Boot/Java 业务后端、Neo4j、登录与 RBAC。
+- Nexent 已于 2026-12-09 在本地 Docker（WSL2）**实际部署** v2.9.1（Ollama qwen2.5:7b-instruct），完成 5 Agent + 5 Skill + 10 个 MCP 工具注册与 8 问端到端验收（8/8 有答复；验收存档在 `deploy/nexent/evidence/platform/`）；平台页面截图仍待补。
 - 图谱为 SQLite 实体/关系表 + BFS，规模上限约万级实体；生产应迁 Neo4j。
 - 前端为演示级 UI，未做移动端适配与可访问性审计。
 
@@ -178,5 +179,12 @@ Nexent 注册包已静态校验通过（`scripts/verify_nexent_package.py`：7 �
 3. bge-m3 向量通道替换字符 n-gram 占位，建评测基线对比；
 4. Spring Boot 业务后端承接工单/权限，Python 保留知识服务；
 5. Neo4j + pgvector 生产化与 Docker 实测；
-6. Nexent 现场部署：注册 MCP、上传 Agent/Skill、按 `deploy/nexent/acceptance.md` 留证据截图；
+6. Nexent 平台页面截图/录屏归档（部署与验收已完成），并复测 v3.8 提示词对 Q5/Q6/Q8 缺陷的整改效果；
 7. 真实维修反馈回流，验证知识更新闭环与回滚。
+
+## 9. 初赛提交材料（2026-12-15）
+
+- 材料索引：`docs/submission/README.md`（智能体配置说明 + 导出 JSON、知识库与 MCP 说明、数据说明、评测记录、自查表、一页纸、作品信息收集表草稿）
+- 设计说明书实施验证修订版：`docs/submission/机维智链_项目研发设计说明书_V1.2.docx`（新增附录 F：实施现状与验收记录）
+- 开源许可：根目录 `LICENSE`（MIT）。**提交前请将 GitHub/GitCode 仓库设为 Public**（当前 GitHub 匿名 API 返回 404）
+- 数据合规：全部为合成演示数据（见 `docs/submission/03_数据说明.md`），真实设备资料需授权
